@@ -8,6 +8,7 @@ const root = path.resolve(import.meta.dirname, '../dist');
 const config = JSON.parse(
   await fs.readFile(path.resolve(import.meta.dirname, '../site.config.json'), 'utf8'),
 );
+const origin = config.origin || 'http://127.0.0.1:4180';
 async function files(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   return (
@@ -56,14 +57,11 @@ for (const [file, html] of htmlByPath) {
       `${relative}: documentation navigation and search`,
     );
   } else assert.equal(scripts.length, 0, `${relative}: no executable marketing-page scripts`);
-  assert(
-    !/<form\b|style=/.test(html),
-    `${relative}: no forms or inline CSS`,
-  );
+  assert(!/<form\b|style=/.test(html), `${relative}: no forms or inline CSS`);
   for (const match of html.matchAll(/(?:href|src)="([^"<>]+)"/g)) {
     const raw = match[1].replaceAll('&amp;', '&');
     if (/^(?:https?:|mailto:|data:)/.test(raw)) continue;
-    const url = new URL(raw, `${config.origin}/${relative.replace(/index\.html$/, '')}`);
+    const url = new URL(raw, `${origin}/${relative.replace(/index\.html$/, '')}`);
     let target = path.join(root, decodeURIComponent(url.pathname));
     if (url.pathname.endsWith('/')) target = path.join(target, 'index.html');
     assert(all.includes(target), `${relative}: broken link ${raw}`);
@@ -79,7 +77,7 @@ for (const [file, html] of htmlByPath) {
     images++;
   }
   if (relative !== '404.html') {
-    assert(html.includes(`rel="canonical" href="${config.origin}/`), `${relative}: canonical URL`);
+    assert(html.includes(`rel="canonical" href="${origin}/`), `${relative}: canonical URL`);
     assert(
       html.includes('hreflang="en"') && html.includes('hreflang="zh-Hans"'),
       `${relative}: language alternatives`,

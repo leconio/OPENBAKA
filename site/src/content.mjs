@@ -53,11 +53,12 @@ export const content = {
     platformsTitle: 'A desktop home for your Android phone.',
     platformsBody:
       'The client is free. Bring a model account or compatible local service, and connect a phone you own or are authorized to operate.',
-    windowsStatus: 'Microsoft Store release in preparation',
-    macStatus: 'Public preview · Apple notarized',
+    windowsStatus: 'Windows installer',
+    macStatus: 'Mac installer',
+    sourceBuild: 'Build from source',
     windowsRequirement: 'Windows 11 · x64',
     macRequirement: 'macOS 15 or later · Apple silicon',
-    availability: 'Download the Mac preview or request a Windows test build by email.',
+    availability: 'See GitHub Releases for available downloads, or build from source.',
     faqTitle: 'Before you start.',
     faqs: [
       [
@@ -99,8 +100,8 @@ export const content = {
     ],
     contactTitle: 'Need a hand?',
     contactBody:
-      'Tell us what you were trying to do and what happened. You can use the same address for support, privacy requests, or AI content reports.',
-    contactAction: 'Email support',
+      'Tell us what you were trying to do and what happened. Ask the maintainer for a private channel for sensitive reports.',
+    contactAction: 'Get support',
     footerNote: 'An assistant for everyday Android tasks.',
     otherProducts: 'Also by OPENBAKA contributors',
     back: 'Back to guides',
@@ -109,7 +110,7 @@ export const content = {
     downloadIntro:
       'OPENBAKA is in preview. The desktop client is free; model usage and connected services may have their own fees.',
     macDownload: 'Download the Mac preview',
-    requestBuild: 'Request a Windows test build',
+    requestBuild: 'GitHub Releases',
     requestSubject: 'OPENBAKA Windows test build request',
     downloadNote:
       'Tell us your operating system and the Android device you plan to connect. Never include API keys or passwords.',
@@ -121,8 +122,7 @@ export const content = {
       'An active desktop host for running tasks and schedules. Results depend on your phone, apps, model, and network.',
     ],
     releaseTitle: 'Release status',
-    releaseBody:
-      'The Mac preview is available through GitHub Releases. The Windows Microsoft Store edition is in preparation.',
+    releaseBody: 'GitHub Releases lists available installers. You can also build OPENBAKA from source.',
     supportTitle: 'Support, privacy, and AI reports.',
     supportIntro:
       'One contact for questions about OPENBAKA. Include only what is needed to understand the problem.',
@@ -133,7 +133,7 @@ export const content = {
       ],
       [
         'For an AI content report',
-        'Describe the issue and add the relevant output only if you are comfortable sharing it. Email the contact above; the app does not automatically attach conversations or logs.',
+        'Describe the issue with the information needed to investigate it. Use a private channel for personal data or sensitive output.',
       ],
       [
         'For a privacy request',
@@ -141,11 +141,13 @@ export const content = {
       ],
     ],
     supportEmailNote: 'Email opens your mail app. No support message or attachment is sent by this website.',
+    supportIssueNote:
+      'GitHub issues are public. Keep account details, credentials, and private content out of reports.',
     privacyIntro:
       'The app policy below is shared with the Windows Store preview. It describes the app’s local storage, model sharing, and optional connected services.',
     websitePrivacyTitle: 'About this website',
     websitePrivacyBody:
-      'This is a static website hosted on Cloudflare Pages. We do not add analytics, advertising trackers, account sign-in, or submission forms. The hosting provider processes network request information to deliver and protect the site under its own privacy policy. If you email us, we receive the information you choose to send. The product screenshots use demonstration data.',
+      'This static site has no analytics, advertising trackers, accounts or forms. The hosting provider processes network requests under its own privacy policy. The product screenshots use demonstration data.',
     factsTitle: 'OPENBAKA at a glance.',
     factsIntro:
       'Current preview information for users, reviewers, and anyone deciding whether the app fits their setup.',
@@ -159,7 +161,7 @@ export const content = {
         'Models',
         'User-configured compatible endpoints and Ollama. Capabilities depend on the selected model.',
       ],
-      ['Distribution', 'Microsoft Store release in preparation. Mac preview outside the Mac App Store.'],
+      ['Distribution', 'Source code and available installers are on GitHub.'],
       ['WhatsApp', 'Excluded from the first Microsoft Store release.'],
       [
         'Data',
@@ -297,7 +299,10 @@ export const content = {
     workDetails: [
       ['选择合适的手机', '可连接多台 Android 设备，为任务选择合适的一台。USB 与无线连接都需要你授权。'],
       ['把重复工作安排好', '在电脑上配置定时任务。执行时，桌面应用、模型服务和所需手机都需要保持可用。'],
-      ['从聊天渠道继续', '授权支持渠道中的对话后，可通过消息发起任务。已允许的聊天可以使用共享工作目录和已保存的脚本。'],
+      [
+        '从聊天渠道继续',
+        '授权支持渠道中的对话后，可通过消息发起任务。已允许的聊天可以使用共享工作目录和已保存的脚本。',
+      ],
     ],
     controlTitle: '任务进行时，决定权仍在你。',
     controlBody: '在对话中查看进展，补充指令、停止当前任务，或先亲自操作手机再继续。使用结果前，请自行核对。',
@@ -309,11 +314,12 @@ export const content = {
     privacyLink: '阅读隐私政策',
     platformsTitle: '在电脑上，给 Android 手机交代任务。',
     platformsBody: '客户端免费。准备好自己的模型账号或兼容本地服务，再连接一台你拥有或获准操作的手机。',
-    windowsStatus: 'Microsoft Store 版本准备中',
-    macStatus: '公开预览 · 已通过 Apple 公证',
+    windowsStatus: 'Windows 安装包',
+    macStatus: 'Mac 安装包',
+    sourceBuild: '从源码构建',
     windowsRequirement: 'Windows 11 · x64',
     macRequirement: 'macOS 15 及以上 · Apple 芯片',
-    availability: 'Mac 预览版已开放下载。Windows 测试包可通过邮件申请。',
+    availability: '在 GitHub Releases 查看已有安装包，也可以从源码构建。',
     faqTitle: '开始前，你可能想了解。',
     faqs: [
       [
@@ -350,9 +356,8 @@ export const content = {
       ['share', '临时手机分享', '创建链接、查看或接管，以及锁屏密码如何使用。'],
     ],
     contactTitle: '需要帮忙？',
-    contactBody:
-      '告诉我们你想做什么，以及遇到了什么。使用支持、隐私请求和 AI 内容举报，都可以联系同一个邮箱。',
-    contactAction: '邮件联系',
+    contactBody: '告诉我们你想做什么，以及遇到了什么。涉及敏感信息时，请先向维护者索取私下联系方式。',
+    contactAction: '获取支持',
     footerNote: '手机信息与日常任务助手。',
     otherProducts: 'OPENBAKA contributors 的其他产品',
     back: '返回使用指南',
@@ -360,7 +365,7 @@ export const content = {
     downloadTitle: '试用 OPENBAKA。',
     downloadIntro: 'OPENBAKA 目前处于测试阶段。桌面客户端免费，模型调用和接入服务可能有各自的费用。',
     macDownload: '下载 Mac 预览版',
-    requestBuild: '申请 Windows 测试包',
+    requestBuild: 'GitHub Releases',
     requestSubject: 'OPENBAKA Windows 测试包申请',
     downloadNote: '请说明电脑系统和计划连接的 Android 设备。不要提供 API Key 或密码。',
     requirementsTitle: '安装前，准备这些',
@@ -371,29 +376,27 @@ export const content = {
       '执行任务和定时任务时，桌面应用需保持运行。效果取决于手机、应用、模型与网络。',
     ],
     releaseTitle: '当前发布状态',
-    releaseBody: 'Mac 预览版通过 GitHub Releases 提供下载。Windows Microsoft Store 版本正在准备。',
+    releaseBody: '已有安装包会列在 GitHub Releases。也可以从源码构建 OPENBAKA。',
     supportTitle: '使用支持、隐私与 AI 举报。',
-    supportIntro: 'OPENBAKA 使用统一联系邮箱。请只提供理解问题所需的信息。',
+    supportIntro: '请提供理解问题所需的信息。',
     supportSteps: [
       [
         '报告使用问题',
         '请提供应用版本、电脑系统、相关手机型号、操作步骤和预期结果。截图前请遮盖账号、私人消息、凭据及其他敏感信息。',
       ],
-      [
-        '举报 AI 不当内容',
-        '描述问题，并仅在你愿意分享时附上相关输出。请发送邮件至上方邮箱；App 不会自动附加会话或日志。',
-      ],
+      ['举报 AI 不当内容', '请描述问题并提供调查所需的信息。涉及个人数据或敏感输出时，请通过私下渠道报告。'],
       [
         '提出隐私请求',
         '请说明请求涉及的数据或来往邮件。模型或渠道供应商已收到的数据，需要向该服务查询保留与删除方式。',
       ],
     ],
     supportEmailNote: '邮件链接会打开你的邮件应用；本网站不会自动发送消息或附件。',
+    supportIssueNote: 'GitHub issue 是公开的。账号信息、凭据和私人内容应通过私下渠道提交。',
     privacyIntro:
       '以下应用隐私政策与 Windows 商店测试版使用同一份来源，说明本机存储、模型分享及可选接入服务。',
     websitePrivacyTitle: '关于这个网站',
     websitePrivacyBody:
-      '这是由 Cloudflare Pages 托管的静态网站。我们没有加入分析统计、广告追踪、账号登录或提交表单。托管服务商会根据其隐私政策处理提供和保护网站所需的网络请求信息。如果你发送邮件，我们会收到你选择提供的信息。产品截图使用演示数据。',
+      '这个静态站点没有分析统计、广告追踪、账号登录或表单。托管服务商会按其隐私政策处理网络请求。产品截图使用演示数据。',
     factsTitle: '关于 OPENBAKA。',
     factsIntro: '供用户、审核人员和准备试用的人了解当前测试版。',
     factRows: [

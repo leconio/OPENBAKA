@@ -17,6 +17,18 @@ try {
 const exclusions = require('../../config/dsh-dependencies.cjs');
 const { packages } = require('../../package-lock.json');
 const storePolicy = require('../../config/store-package-policy.cjs');
+const redistribution = require('../../config/redistribution-policy.cjs');
+
+test('desktop packages exclude restricted payloads and retain the manual QQ SDK', () => {
+  const removed = exclusions(packages, { omittedDependencies: redistribution.dependencies });
+  for (const name of ['@tencent-connect/qqbot-connector', '@whiskeysockets/baileys', 'libsignal']) {
+    assert.ok(removed.includes(`${name}{,/**}`), name);
+    assert.ok(config.files.includes(`!node_modules/**/${name}{,/**}`), name);
+    assert.ok(config.mac.files.includes(`!node_modules/**/${name}{,/**}`), name);
+  }
+  assert.ok(!removed.includes('@tencent-connect/qqbot-nodejs{,/**}'));
+  assert.ok(config.files.includes('NOTICE'));
+});
 
 test('Store pruning drops unused voice and mail dependencies and keeps PDF and channel engines', () => {
   storePolicy.assertVersions(packages);

@@ -11,7 +11,10 @@ export class Channels {
     this.host = host;
     for (const definition of CHANNELS) {
       if (host.distribution?.disabledChannels?.includes(definition.id)) continue;
-      this.adapters.set(definition.id, new ManagedChannel(host, definition));
+      const available = host.distribution?.disabledQrLogins?.includes(definition.id)
+        ? { ...definition, qrLogin: false }
+        : definition;
+      this.adapters.set(definition.id, new ManagedChannel(host, available));
     }
   }
   get(id) {

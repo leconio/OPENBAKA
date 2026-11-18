@@ -80,6 +80,7 @@ export async function sourceManifest() {
       'docs/help.md',
       'docs/help.en.md',
       'LICENSE',
+      'NOTICE',
       'THIRD_PARTY_NOTICES.md',
       '.github/workflows/ci.yml',
       'apps/p2p-web/app.ts',
@@ -103,6 +104,12 @@ export async function sourceManifest() {
     [...new Set(sourceFiles)]
       .sort()
       .map(async (file) => ({ file: relative(file), sha256: hash(await fs.readFile(file)) })),
+  );
+}
+
+export async function androidSourceId() {
+  return hash(
+    JSON.stringify((await sourceManifest()).filter(({ file }) => file.startsWith('apps/android/'))),
   );
 }
 

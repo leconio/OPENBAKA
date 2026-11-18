@@ -4,7 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$appId = 'com.example.kakabaka'
+$appId = 'io.github.leconio.openbaka'
 $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
 $data = Join-Path $env:APPDATA 'OPENBAKA/host'
 $desktop = Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'OPENBAKA.lnk'

@@ -3,6 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
+const redistribution = require('./redistribution-policy.cjs');
 
 const version = '0.2.1-rc.5';
 const sdkArgs = '...dshLaunch.nodeArgs,';
@@ -36,6 +37,15 @@ module.exports = async function prepareDshElectron({ appOutDir, packager }) {
   }
   const app = path.join(packager.getResourcesDir(appOutDir), 'app');
   const modules = path.join(app, 'node_modules');
+  const distribution = JSON.parse(await fs.readFile(path.join(app, 'dist/distribution.json'), 'utf8'));
+  assert.ok(redistribution.disabledChannels.every((id) => distribution.disabledChannels?.includes(id)));
+  assert.ok(redistribution.disabledQrLogins.every((id) => distribution.disabledQrLogins?.includes(id)));
+  for (const name of redistribution.dependencies)
+    await assert.rejects(
+      fs.access(path.join(modules, name)),
+      { code: 'ENOENT' },
+      `Restricted dependency ${name}`,
+    );
   await assert.rejects(fs.access(path.join(app, 'dist/runtime/node')), { code: 'ENOENT' });
   // The native addon only supports specific Electron builds. Expose the same
   // Node internals explicitly in the packaged DSH subprocess.

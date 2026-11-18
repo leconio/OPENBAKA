@@ -6,7 +6,7 @@ Ask an AI in plain language to operate your own Android phone. The phone can use
 
 OPENBAKA is a **local-first** desktop phone assistant. Your model credentials, chat history, long-term memory and file workspace stay on your computer. Apart from the remote-access signaling service that you deploy yourself, there is no OPENBAKA backend.
 
-> OPENBAKA is the open-source release name. For upgrade and data compatibility, internal npm packages (`@kakabaka/*`), the Android applicationId (`com.kakabaka.android`), the desktop app ID (`com.example.kakabaka`) and `KAKA_*` environment variables keep the `kakabaka` name.
+> OPENBAKA has its own desktop data directory and app ID `io.github.leconio.openbaka`. Its Android companion uses `io.github.leconio.openbaka.android`. Internal `@kakabaka/*` package names and `KAKA_*` environment variables are supported.
 
 ![OPENBAKA workbench](site/assets/app-en.webp)
 
@@ -194,10 +194,9 @@ Typical behavior:
 ### Run from source
 
 ```sh
-git clone https://github.com/your-github-name/OPENBAKA.git
+git clone https://github.com/leconio/OPENBAKA.git
 cd OPENBAKA
 npm ci
-npm run build
 npm start
 ```
 
@@ -211,7 +210,7 @@ On first launch:
 Development needs ADB and scrcpy. Either:
 
 - install Android platform-tools and scrcpy, then set the ADB and scrcpy paths under **Settings → Diagnostics → Components**; or
-- run `npm run runtime:download` for the pinned tools, then `npm run runtime:stage` to stage them into the runtime directory.
+- run `npm run runtime:download` and select the pinned executables under `.cache/runtime/<platform>-<arch>/` in Settings. Follow the [packaging steps](#package-an-installer) to prepare a complete runtime with Go components and the companion APK.
 
 Packaged installers include ADB, scrcpy, the P2P host, the Android companion app and pinned dependencies. End users do not install these separately.
 
@@ -228,16 +227,15 @@ Model capabilities follow your configuration. Screenshots and media are sent to 
 
 ### Android companion app
 
-Ordinary phone control needs only ADB and scrcpy; **no companion app is required**. The desktop installs `kakabaka-android.apk` only when phone network sharing is first enabled, and Android asks for VPN permission.
+Ordinary phone control needs only ADB and scrcpy. The desktop installs `openbaka-android.apk` the first time you enable phone network sharing. Android then asks for VPN permission.
 
 Build the companion app from source:
 
 ```sh
-cd apps/android
-./gradlew :app:assembleDebug
+npm run build:android
 ```
 
-This needs JDK 21 and the Android SDK. The APK is written under `apps/android/app/build/outputs/apk/debug/`. For packaging, place it at `.cache/runtime/<platform>-<arch>/network/kakabaka-android.apk`, or use `npm run build:android` (currently aimed at the project's CI environment).
+Install JDK 17 or later and Android SDK 36, then set `JAVA_HOME` and `ANDROID_HOME`. The command uses the checked-in Gradle Wrapper, runs unit tests and lint, and stages the companion APK and its build receipt in `.cache/runtime/<platform>-<arch>/network/`.
 
 ## Self-host the backend: signaling and STUN
 
@@ -382,7 +380,7 @@ Optional transport fields:
 | `httpKeepalive` | HTTP keepalive address, `host:port` |
 | `scrcpyServerPath` | Absolute path to the scrcpy-server file |
 
-A `broker` without `apiKey` uses temporary rooms. An `apiKey` selects authenticated rooms and must equal the server's `keys/host`. Do not set both.
+A `broker` without `apiKey` uses temporary rooms. Add `apiKey` to the same configuration for authenticated rooms and use the value in the server's `keys/host`. Saving STUN changes for the same broker keeps the key.
 
 ### Upgrade and rollback
 
@@ -404,7 +402,7 @@ npm run site:check
 npm run site:serve   # local preview at http://127.0.0.1:4180/
 ```
 
-Set `origin`, `publisher` and `supportEmail` in `site/site.config.json`, then run `npm run release:info` to update the app's version, help links and support address. See [site/README.md](site/README.md).
+Before hosting the site, set its HTTPS `origin` in `site/site.config.json` and run `npm run release:info`. The app uses GitHub documentation, releases and issues by default. See [site/README.md](site/README.md).
 
 ### Optional: WeCom self-built app callback
 
@@ -424,34 +422,32 @@ A WeCom self-built app needs a public callback. The local listener defaults to `
 
 ## Package an installer
 
-### Windows
-
-```powershell
-$env:KAKA_ADB = 'C:\Android\Sdk\platform-tools'
-$env:KAKA_SCRCPY = 'C:\Tools\scrcpy'
-npm run package:win
-```
-
-Output goes to `artifacts/releases/<version>/`. Local test packages do not require a code-signing certificate; public distribution needs a trusted Windows signing identity. Run `npm run build:p2p` first to build the Go P2P host for the current platform; `npm run runtime:stage` verifies the protocol version, source digest and licenses.
-
-### macOS
-
-On macOS 15+ with Node of the same architecture, prepare ADB and an official static scrcpy, set `KAKA_ADB` and `KAKA_SCRCPY`, then:
+Install Node 24.22.1, Go 1.27.3, JDK 17 or later, and Android SDK 36. Prepare the pinned tools and native components on the target Windows or macOS computer:
 
 ```sh
 npm ci
+npm run runtime:download
+npm run build:network
 npm run build:p2p
-npm run package:mac
+npm run build:android
 ```
+
+### Windows
+
+Run `npm run package:win`. Output goes to `artifacts/releases/<version>/`. Use a trusted Windows signing identity for public distribution.
+
+### macOS
+
+On Apple silicon with macOS 15 or later, run `npm run package:mac`.
 
 Distribution needs a Developer ID Application certificate, notarization with `xcrun notarytool`, and stapling with `xcrun stapler`.
 
-### Replace placeholder identities
+Packaging verifies the companion APK against the current Android source and checks the pinned native tools. Installed builds support QQ with AppID and AppSecret. QQ QR pairing and WhatsApp are available when running from source. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-The open-source repository uses placeholders. Before publishing a build, change at least:
+### Publishing a fork or a Store edition
 
-- `apps/desktop/src/main/app-identity.cjs`: app ID and update repository owner/name.
-- `site/site.config.json`: publisher, support email, site origin, version and download state. Run `npm run release:info` after editing.
+- For a fork, set your app IDs in `apps/desktop/src/main/app-identity.cjs`, the Android Gradle files and the desktop companion configuration.
+- Set the GitHub repository, publisher and download state in `site/site.config.json` and run `npm run release:info`. Set a site origin and support email if you provide them.
 - `config/windows-store.json` and `config/windows-store-listing.json` if you publish a Microsoft Store edition; use your own Partner Center identity.
 - Signing, notarization and update publishing use your own credentials. Never commit certificates, tokens or private keys.
 

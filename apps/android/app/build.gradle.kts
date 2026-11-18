@@ -4,7 +4,7 @@ android {
     namespace = "com.kakabaka.android"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.kakabaka.android"
+        applicationId = "io.github.leconio.openbaka.android"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

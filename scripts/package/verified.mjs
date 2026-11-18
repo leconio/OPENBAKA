@@ -20,6 +20,7 @@ assert.ok(!(ci && distribution));
 const pkg = await packageInfo();
 const env = {
   ...process.env,
+  KAKA_PACKAGED: '1',
   KAKA_DISTRIBUTION: distribution ? '1' : '0',
   KAKA_MAC_SMOKE: mac && ci ? '1' : '0',
 };

@@ -156,6 +156,7 @@ test('first video binds the viewer IP, same network can resume without storage, 
 });
 
 test('the public broker uses its socket address and enforces origin, room creation limits, and the host key', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 0, 1) });
   const { api } = await listen(t, { proxied: false });
   const make = { body: { oneTimeLinks: true } };
   const create = '/p2p/api/temporary-rooms';

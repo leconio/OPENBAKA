@@ -151,7 +151,7 @@ const probe = async (name, udp, internet = false) => {
       '-e',
       'internet',
       String(internet),
-      'com.kakabaka.android.networkprobe/com.kakabaka.android.NetworkAcceptance',
+      'io.github.leconio.openbaka.android.networkprobe/com.kakabaka.android.NetworkAcceptance',
     ],
     { serial, timeout: 70000 },
   );
@@ -183,7 +183,7 @@ try {
   );
   check('physical phone display is off before acceptance', (await device.status(serial)).screenOff === true);
   await device.adb(
-    ['install', '-r', path.resolve('.cache/runtime/win32-x64/network/kakabaka-network-probe.apk')],
+    ['install', '-r', path.resolve('.cache/runtime/win32-x64/network/openbaka-network-probe.apk')],
     { serial, timeout: 60000 },
   );
   const controlPort = controlOrigin.port;
@@ -292,7 +292,13 @@ try {
   await waitConnected();
   await probe('USB direct: native TCP, UDP, DNS and HTTPS work with Wi-Fi/cellular off', true, true);
   check('direct mode bypasses the App proxy', fixture.routes.http.length === 0);
-  await shell(['am', 'start', '-W', '-n', 'com.kakabaka.android/.MainActivity']);
+  await shell([
+    'am',
+    'start',
+    '-W',
+    '-n',
+    'io.github.leconio.openbaka.android/com.kakabaka.android.MainActivity',
+  ]);
   await delay(1000);
   const screen = await device.screenshot(serial);
   await fs.writeFile(path.join(out, 'android-connected.png'), Buffer.from(screen.data, 'base64'));
@@ -307,7 +313,13 @@ try {
   );
   await shell(['cmd', 'uimode', 'night', 'yes']);
   await shell(['settings', 'put', 'system', 'font_scale', '1.3']);
-  await shell(['am', 'start', '-W', '-n', 'com.kakabaka.android/.MainActivity']);
+  await shell([
+    'am',
+    'start',
+    '-W',
+    '-n',
+    'io.github.leconio.openbaka.android/com.kakabaka.android.MainActivity',
+  ]);
   await delay(1400);
   // Reuse the App's observation path. A second `uiautomator dump` process
   // conflicts with MobileCLI's existing Android automation service on S25.

@@ -22,7 +22,7 @@ Call `t('domain.semanticKey', parameters)` with a stable semantic key and add th
 
 ## Release metadata
 
-Version, download status, support contact and the privacy revision come from `site/site.config.json`. Replace the placeholder publisher, address and origin with your own before publishing a site or build. After editing, run `npm run release:info`; `npm run check:release` verifies the generated app copies match.
+The repository, version, download state, support contact and privacy revision come from `site/site.config.json`. The default support channel is GitHub Issues. Set the HTTPS origin when hosting the site. Run `npm run release:info` after editing. `npm run check:release` verifies the generated app copies.
 
 ## Testing
 
@@ -32,7 +32,7 @@ The live acceptance scripts contain a `SERIAL` placeholder. Set the serial of yo
 
 ## Packaging
 
-Set `KAKA_ADB` to a platform-tools directory and `KAKA_SCRCPY` to a scrcpy distribution directory, then run `npm run package:win` or `npm run package:mac`. The package scripts stage ADB, scrcpy, the Go P2P host and the Android companion app. Signing and notarization are only required for distribution, not for local test builds. See the README for platform requirements.
+Run `npm run runtime:download`, `npm run build:network`, `npm run build:p2p` and `npm run build:android`, then use `npm run package:win` or `npm run package:mac` on the target platform. See the README for SDK and signing requirements.
 
 ## Security
 

@@ -213,8 +213,7 @@ export const accountMethods = {
   },
 
   async login() {
-    if (!['qq', 'wecom', 'whatsapp'].includes(this.id))
-      throw new Error(tr('host.channels.enterBotCredentials'));
+    if (!this.definition.qrLogin) throw new Error(tr('host.channels.enterBotCredentials'));
     this.cancelLogin();
     const controller = new AbortController();
     const stopped = this.disconnect(true, true);

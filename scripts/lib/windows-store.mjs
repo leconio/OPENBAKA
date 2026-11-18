@@ -17,6 +17,8 @@ export function validateStoreProfile(profile, { submission = false } = {}) {
     !profile.disabledChannels?.includes('whatsapp')
   )
     throw Error('The Store identity and public support contact must be configured');
+  if (submission && (profile.storeId === '000000000000' || profile.supportEmail.endsWith('@example.com')))
+    throw Error('Replace the Store template with your Partner Center identity and support contact');
   if (profile.privacyPolicyUrl != null) {
     const url = new URL(profile.privacyPolicyUrl);
     if (url.protocol !== 'https:' || url.username || url.password || url.hash)

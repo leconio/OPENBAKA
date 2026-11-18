@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 const { omittedProfiles } = createRequire(import.meta.url)('../../config/dsh-dependencies.cjs');
 const storePackagePolicy = createRequire(import.meta.url)('../../config/store-package-policy.cjs');
+const redistribution = createRequire(import.meta.url)('../../config/redistribution-policy.cjs');
 import {
   packageInfo,
   releaseDirectory,
@@ -85,10 +86,13 @@ async function collect(directory) {
   }
 }
 await collect(dependencyRoot);
+for (const { meta } of installed)
+  assert.ok(!redistribution.dependencies.includes(meta.name), `Restricted dependency ${meta.name}`);
 let resolvedDependencies = 0;
 for (const { file, meta } of installed)
   for (const name of Object.keys(meta.dependencies || {})) {
     if (meta.optionalDependencies?.[name]) continue;
+    if (redistribution.dependencies.includes(name)) continue;
     if (edition === 'microsoft-store' && storePackagePolicy.omittedFor(meta.name).includes(name)) {
       await assert.rejects(fs.access(path.join(dependencyRoot, name)), { code: 'ENOENT' });
       continue;

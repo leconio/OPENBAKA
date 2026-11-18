@@ -1,5 +1,6 @@
 export interface PrivacyProfile {
   supportEmail?: string;
+  supportUrl?: string;
   publisherDisplayName?: string;
   privacyRevision?: string;
 }

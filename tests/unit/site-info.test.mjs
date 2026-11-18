@@ -10,6 +10,7 @@ test('app release info stays in sync with the official site config', async () =>
   const desktop = createRequire(import.meta.url)('../../apps/desktop/src/main/release-info.cjs');
   for (const value of [releaseInfo, desktop]) {
     assert.equal(value.origin, config.origin);
+    assert.equal(value.repository, config.repository);
     assert.equal(value.version, config.version);
     assert.equal(value.privacyRevision, config.privacyRevision);
     assert.equal(value.supportEmail, config.supportEmail);
@@ -19,9 +20,17 @@ test('app release info stays in sync with the official site config', async () =>
 });
 
 test('official links use the site locale routes', () => {
-  assert.equal(officialUrl('/support/', 'en'), releaseInfo.origin + '/support/');
-  assert.equal(officialUrl('/support/', 'zh-CN'), releaseInfo.origin + '/zh/support/');
-  assert.equal(officialUrl('privacy', 'zh-HK'), releaseInfo.origin + '/zh/privacy');
-  assert.equal(officialUrl('/', 'en'), releaseInfo.origin + '/');
-  assert.equal(officialUrl('/', 'zh-CN'), releaseInfo.origin + '/zh/');
+  const info = { ...releaseInfo, origin: 'https://site.example.test' };
+  assert.equal(officialUrl('/support/', 'en', info), info.origin + '/support/');
+  assert.equal(officialUrl('/support/', 'zh-CN', info), info.origin + '/zh/support/');
+  assert.equal(officialUrl('privacy', 'zh-HK', info), info.origin + '/zh/privacy');
+  assert.equal(officialUrl('/', 'en', info), info.origin + '/');
+  assert.equal(officialUrl('/', 'zh-CN', info), info.origin + '/zh/');
+});
+
+test('an unpublished website uses usable repository support, documentation and release links', () => {
+  const info = { origin: '', repository: 'owner/repo' };
+  assert.equal(officialUrl('/support/', 'zh-CN', info), 'https://github.com/owner/repo/issues');
+  assert.equal(officialUrl('/docs/', 'zh-CN', info), 'https://github.com/owner/repo/blob/main/docs/help.md');
+  assert.equal(officialUrl('/download/', 'en', info), 'https://github.com/owner/repo/releases');
 });

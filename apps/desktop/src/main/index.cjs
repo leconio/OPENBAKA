@@ -29,6 +29,7 @@ const { createAppUpdates, hasUpdateConfiguration } = require('./app-updates.cjs'
 const releaseInfo = require('./release-info.cjs');
 const root = path.resolve(__dirname, '../../..');
 const { readDistribution } = require(path.join(root, 'packages/shared/src/distribution.mjs'));
+const { officialUrl } = require(path.join(root, 'packages/shared/src/site.mjs'));
 const distribution = readDistribution(root);
 const { createLaunchLog } = require(path.join(root, 'packages/host/src/launch-log.mjs'));
 let launchLog;
@@ -47,6 +48,7 @@ const windowsAppId =
     : app.isPackaged
       ? appId
       : `${appId}.dev`;
+app.setName('OPENBAKA');
 const dataDir = process.env.KAKA_DATA_DIR || path.join(app.getPath('userData'), 'host');
 if (process.env.KAKA_DATA_DIR) app.setPath('userData', path.resolve(process.env.KAKA_DATA_DIR, 'electron'));
 let tr = (message) => message,
@@ -622,7 +624,6 @@ async function saveZip(event, kind, args) {
   });
   return { path: result.filePath };
 }
-app.setName('OPENBAKA');
 protocol.registerSchemesAsPrivileged([
   { scheme: 'kaka-image', privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
@@ -809,6 +810,7 @@ else {
               : releasePage,
           );
         if (method === 'app.reportContent') {
+          if (!distribution.supportEmail) throw new Error(tr('common.invalidAction'));
           if (typeof args.text !== 'string' || !args.text.trim() || args.text.length > 2000)
             throw new Error(tr('host.reportDescriptionRequired'));
           const subject = encodeURIComponent('OPENBAKA AI content report');
@@ -830,8 +832,12 @@ else {
             '/app-facts/',
           ]);
           const pathname = allowed.has(args.path) ? args.path : '/';
-          const prefix = /^zh/i.test(String(args.locale || '')) ? '/zh' : '';
-          return shell.openExternal(releaseInfo.origin + prefix + pathname);
+          if (pathname === '/privacy/' && !releaseInfo.origin) {
+            const error = await shell.openPath(path.join(root, 'docs/privacy.html'));
+            if (error) throw new Error(error);
+            return true;
+          }
+          return shell.openExternal(officialUrl(pathname, String(args.locale || '')));
         }
         if (method === 'app.recoverHost') {
           startHost();

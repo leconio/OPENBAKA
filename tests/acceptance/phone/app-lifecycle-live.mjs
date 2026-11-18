@@ -26,9 +26,9 @@ await fs.mkdir(out, { recursive: true });
 await fs.mkdir(dataDir, { recursive: true });
 const manifest = JSON.parse(await fs.readFile('dist/build-manifest.json', 'utf8'));
 assert.equal(sha(JSON.stringify(await sourceManifest())), manifest.sourceSnapshotId);
-const apk = path.resolve('.cache/runtime/win32-x64/network/kakabaka-network-probe.apk');
+const apk = path.resolve('.cache/runtime/win32-x64/network/openbaka-network-probe.apk');
 const info = await inspectApk(apk, adbPath, 35, AbortSignal.timeout(45000));
-assert.equal(info.packageName, 'com.kakabaka.android.networkprobe');
+assert.equal(info.packageName, 'io.github.leconio.openbaka.android.networkprobe');
 const initiallyInstalled = await adb('shell', 'pm', 'list', 'packages', '--user', '0', info.packageName);
 assert.ok(
   !initiallyInstalled.includes('package:' + info.packageName),

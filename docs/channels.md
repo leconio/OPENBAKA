@@ -5,14 +5,14 @@
 | 渠道               | 用户提供或完成的操作                                                             | 连接方式                                                 |
 | ------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | 微信 ClawBot       | 微信扫码绑定                                                                     | 腾讯 iLink 长轮询                                        |
-| QQ                 | 手机 QQ 扫码创建并绑定，或自己的 AppID / AppSecret                               | 官方 QQ SDK WebSocket                                    |
+| QQ                 | AppID / AppSecret，从源码运行也可扫码                                          | 官方 QQ SDK WebSocket                                    |
 | 飞书               | 自己的 App ID / App Secret；发布应用，开通消息权限与长连接                       | 飞书 SDK 长连接                                          |
 | 钉钉               | 自己组织的 Client ID / Client Secret；开通并发布 Stream 机器人                   | 钉钉 Stream                                              |
 | 企业微信智能机器人 | 企微扫码创建，或自己的 Bot ID / Secret                                           | 官方智能机器人 WebSocket                                 |
 | Telegram           | 自己通过 BotFather 创建的 Bot Token；不得与已有 Webhook 同时运行                 | Bot API 长轮询                                           |
 | Discord            | 自己的 Bot Token；开启 Message Content Intent，邀请机器人                        | Gateway v10                                              |
 | Slack              | 自己工作区的 Bot Token / App Token；Socket Mode 与消息、文件权限                 | Socket Mode                                              |
-| WhatsApp           | 手机“关联设备”扫码                                                               | WhatsApp Web / Baileys                                   |
+| WhatsApp           | 从源码运行并使用手机“关联设备”扫码                                               | WhatsApp Web / Baileys                                   |
 | Matrix（实验）     | 自己的 Homeserver 和 Access Token                                                | Client-Server API 同步；只处理未加密消息                 |
 | 企业微信自建应用   | 管理员提供 CorpID、AgentId、Secret、Token、EncodingAESKey；配置公网回调和可信 IP | 本机回调监听器，默认只绑定 127.0.0.1:30987               |
 | iMessage           | 在 Mac 的信息 App 登录；授予完全磁盘访问和自动化权限                             | 同一 macOS 用户会话中的 Messages.app；Windows 显示不可用 |

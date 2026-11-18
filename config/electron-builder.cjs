@@ -2,6 +2,7 @@ const { version } = require('../package.json');
 const { packages } = require('../package-lock.json');
 const dshDependencyExclusions = require('./dsh-dependencies.cjs');
 const storePackagePolicy = require('./store-package-policy.cjs');
+const redistributionPolicy = require('./redistribution-policy.cjs');
 const { id, releaseOwner, releaseRepository } = require('../apps/desktop/src/main/app-identity.cjs');
 const distribution = process.env.KAKA_DISTRIBUTION === '1';
 const macSmoke = process.env.KAKA_MAC_SMOKE === '1';
@@ -18,6 +19,7 @@ const modulesPath = 'node_modules/';
 const appFiles = [
   'dist/**/*',
   'LICENSE',
+  'NOTICE',
   'THIRD_PARTY_NOTICES.md',
   '!dist/**/*.map',
   '!dist/renderer-meta.json',
@@ -32,11 +34,11 @@ const dependencyExclusions = [
   '**/@deepseek-ai/libreoffice-kit-*{,/**}',
   '**/*.{cjs,cts,css,js,jsx,mjs,mts,ts,tsx}.map',
   ...dshDependencyExclusions(packages, {
-    omittedDependencies: store ? ['@whiskeysockets/baileys'] : [],
+    omittedDependencies: redistributionPolicy.dependencies,
     omittedEdges: store ? storePackagePolicy.omittedEdges : {},
   }),
   ...(store ? storePackagePolicy.excludedFiles : []),
-  ...(store ? ['**/@whiskeysockets/baileys{,/**}', '**/@xmanrui/dsh-im/src/channels/whatsapp*'] : []),
+  ...redistributionPolicy.excludedFiles,
 ];
 const packagedFiles = [...appFiles, ...dependencyExclusions.map((pattern) => `!node_modules/${pattern}`)];
 

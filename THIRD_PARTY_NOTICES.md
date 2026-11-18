@@ -17,7 +17,6 @@ Phone network sharing embeds [gVisor](https://gvisor.dev/) `cd110d9dec04` under 
 | @xmanrui/dsh-im                    | 5.10.0     | MIT        |
 | @larksuiteoapi/node-sdk            | 1.73.0     | MIT        |
 | @tencent-connect/qqbot-nodejs      | 1.0.4      | MIT        |
-| @whiskeysockets/baileys            | 7.0.0-rc14 | MIT        |
 | pdfjs-dist                         | 6.5.438    | Apache-2.0 |
 | socks-proxy-agent                  | 10.1.0     | MIT        |
 | undici                             | 8.12.2     | MIT        |
@@ -32,6 +31,8 @@ Phone network sharing embeds [gVisor](https://gvisor.dev/) `cd110d9dec04` under 
 | yazl                               | 3.3.1      | MIT        |
 | zod                                | 4.6.7      | MIT        |
 
-Electron ships its MIT and Chromium notices, including the license for its embedded Node.js. ADB and scrcpy retain their licenses in runtime/. Preserve all library and DLL notices when packaging.
+Electron ships its MIT and Chromium notices, including the license for its embedded Node.js. ADB and scrcpy retain their licenses in runtime/. Mobile MCP's MobileCLI retains its FSL-1.1-ALv2 license. Sharp's native libvips components retain their LGPL-3.0-or-later notices. Preserve all library and DLL notices when packaging.
+
+The desktop installer includes the official QQ SDK for AppID and AppSecret connections. QQ QR pairing and WhatsApp are available when running from source and fetch their dependencies from npm. Installer builds exclude the QQ QR connector, Baileys and its GPL-3.0 libsignal dependency.
 
 Research references: [AutoGLM-GUI](https://github.com/suyiiyii/AutoGLM-GUI/tree/a0c874d824e4ece0b28370e8806c13866fef00d5) and [Mika](https://github.com/wangzan101/Mika/tree/6661b9e99a9a8f372c93845f5f9572de0711f239), both Apache-2.0. Their code and Android runtimes are not included in OPENBAKA; the references are listed for attribution of design ideas.

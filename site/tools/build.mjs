@@ -11,6 +11,10 @@ const root = path.resolve(import.meta.dirname, '../..');
 const site = path.join(root, 'site');
 const out = path.join(site, 'dist');
 const config = JSON.parse(await fs.readFile(path.join(site, 'site.config.json'), 'utf8'));
+const origin = config.origin || 'http://127.0.0.1:4180';
+const repository = `https://github.com/${config.repository}`;
+const supportUrl = `${repository}/issues`;
+const supportLabel = config.supportEmail || 'GitHub Issues';
 const appImages = Object.fromEntries(
   await Promise.all(
     ['en', 'zh'].map(async (locale) => [
@@ -27,8 +31,10 @@ const esc = (v) =>
 const route = (locale, slug = '') => `${locale === 'zh' ? '/zh' : ''}/${slug ? `${slug}/` : ''}`;
 const arrow =
   '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
-const mail = (locale, subject) =>
-  `mailto:${config.supportEmail}?subject=${encodeURIComponent(subject || `OPENBAKA ${locale === 'zh' ? '使用支持' : 'support'}`)}`;
+const supportLink = (locale, subject) =>
+  config.supportEmail
+    ? `mailto:${config.supportEmail}?subject=${encodeURIComponent(subject || `OPENBAKA ${locale === 'zh' ? '使用支持' : 'support'}`)}`
+    : supportUrl;
 const button = (text, href, secondary = false, language = '') =>
   `<a class="button${secondary ? ' secondary' : ''}" href="${esc(href)}"${language ? ` lang="${esc(language)}"` : ''}>${esc(text)}${arrow}</a>`;
 const link = (text, href) => `<a class="text-link" href="${esc(href)}">${esc(text)}${arrow}</a>`;
@@ -44,11 +50,11 @@ const guides = (locale, c, level = 3) =>
     })
     .join('')}</div>`;
 const platforms = (c, level = 3) =>
-  `<div class="platforms"><section class="platform"><h${level}>Windows</h${level}><p>${esc(c.windowsRequirement)}</p><p class="status">${esc(c.windowsStatus)}</p></section><section class="platform"><h${level}>Mac</h${level}><p>${esc(c.macRequirement)}</p><p class="status">${esc(c.macStatus)}</p></section></div>`;
+  `<div class="platforms"><section class="platform"><h${level}>Windows</h${level}><p>${esc(c.windowsRequirement)}</p><p class="status">${esc(config.windows.downloadUrl || config.windows.storeId ? c.windowsStatus : c.sourceBuild)}</p></section><section class="platform"><h${level}>Mac</h${level}><p>${esc(c.macRequirement)}</p><p class="status">${esc(config.mac.downloadUrl ? c.macStatus : c.sourceBuild)}</p></section></div>`;
 const lead = (title, intro, back) =>
   `<div class="wrap page-lead">${back || ''}<h1>${esc(title)}</h1><p>${esc(intro)}</p></div>`;
 const contact = (locale, c) =>
-  `<section class="contact"><div class="wrap"><div><h2>${esc(c.contactTitle)}</h2><p>${esc(c.contactBody)}</p></div>${button(c.contactAction, mail(locale))}</div></section>`;
+  `<section class="contact"><div class="wrap"><div><h2>${esc(c.contactTitle)}</h2><p>${esc(c.contactBody)}</p></div>${button(c.contactAction, supportLink(locale))}</div></section>`;
 const lines = (text) => esc(text).replace(/\n/g, '<br>');
 const symbol = (name) => {
   const shapes = {
@@ -65,11 +71,11 @@ const symbol = (name) => {
 const rows = (items, className = '') =>
   `<div class="feature-rows ${className}">${items.map(([t, b]) => `<div class="feature-row"><h3>${esc(t)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
 const footer = (locale, c) =>
-  `<footer class="wrap site-footer"><div class="footer-top"><div>${brand(locale)}<p>${esc(c.footerNote)}</p></div><nav class="footer-links" aria-label="${locale === 'zh' ? '页尾导航' : 'Footer'}"><a href="${route(locale, 'download')}">${esc(c.download)}</a><a href="${route(locale, 'guides')}">${esc(c.guides)}</a><a href="${route(locale, 'support')}">${esc(c.support)}</a><a href="${route(locale, 'privacy')}">${esc(c.privacy)}</a><a href="${route(locale, 'app-facts')}">${esc(c.facts)}</a></nav></div><div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} ${esc(config.publisher)}<a href="mailto:${config.supportEmail}">${config.supportEmail}</a></p></div></footer>`;
+  `<footer class="wrap site-footer"><div class="footer-top"><div>${brand(locale)}<p>${esc(c.footerNote)}</p></div><nav class="footer-links" aria-label="${locale === 'zh' ? '页尾导航' : 'Footer'}"><a href="${route(locale, 'download')}">${esc(c.download)}</a><a href="${route(locale, 'guides')}">${esc(c.guides)}</a><a href="${route(locale, 'support')}">${esc(c.support)}</a><a href="${route(locale, 'privacy')}">${esc(c.privacy)}</a><a href="${route(locale, 'app-facts')}">${esc(c.facts)}</a></nav></div><div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} ${esc(config.publisher)}<a href="${esc(supportLink(locale))}">${esc(supportLabel)}</a></p></div></footer>`;
 
 function document(locale, slug, title, description, body, options = {}) {
   const c = content[locale],
-    url = `${config.origin}${route(locale, slug)}`;
+    url = `${origin}${route(locale, slug)}`;
   const isDoc = slug === 'docs' || slug.startsWith('docs/');
   const docsAssets = isDoc
     ? `<link rel="stylesheet" href="/assets/docs.css"><script type="module" src="/assets/docs-${locale}.js"></script>`
@@ -98,7 +104,7 @@ function document(locale, slug, title, description, body, options = {}) {
         }
       : {}),
   };
-  return `<!doctype html>\n<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title)}${title.includes('OPENBAKA') ? '' : ' — OPENBAKA'}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#f3f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171b15" media="(prefers-color-scheme: dark)">${options.notFound ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${config.origin}${route('en', slug)}"><link rel="alternate" hreflang="zh-Hans" href="${config.origin}${route('zh', slug)}"><link rel="alternate" hreflang="x-default" href="${config.origin}${route('en', slug)}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="OPENBAKA"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locale === 'zh' ? 'zh_CN' : 'en_US'}"><meta property="og:image" content="${config.origin}/assets/social-${locale}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/style.css"><script type="application/ld+json">${JSON.stringify(json).replace(/</g, '\\u003c')}</script>${docsAssets}</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><a class="skip" href="#main">${esc(c.skip)}</a><header class="wrap site-header">${brand(locale)}<nav class="main-nav" aria-label="${locale === 'zh' ? '主导航' : 'Main navigation'}">${nav.map(([href, t, current]) => `<a href="${href}"${current ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav><a class="language" href="${route(locale === 'zh' ? 'en' : 'zh', options.notFound ? '' : slug)}" hreflang="${locale === 'zh' ? 'en' : 'zh-CN'}" lang="${locale === 'zh' ? 'en' : 'zh-CN'}">${esc(c.otherLang)}</a></header><main id="main" tabindex="-1">${body}</main>${footer(locale, c)}</body></html>\n`;
+  return `<!doctype html>\n<html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>${esc(title)}${title.includes('OPENBAKA') ? '' : ' — OPENBAKA'}</title><meta name="description" content="${esc(description)}"><meta name="theme-color" content="#f3f4ee" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171b15" media="(prefers-color-scheme: dark)">${options.notFound ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${origin}${route('en', slug)}"><link rel="alternate" hreflang="zh-Hans" href="${origin}${route('zh', slug)}"><link rel="alternate" hreflang="x-default" href="${origin}${route('en', slug)}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="OPENBAKA"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="${locale === 'zh' ? 'zh_CN' : 'en_US'}"><meta property="og:image" content="${origin}/assets/social-${locale}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/style.css"><script type="application/ld+json">${JSON.stringify(json).replace(/</g, '\\u003c')}</script>${docsAssets}</head><body${bodyClass ? ` class="${bodyClass}"` : ''}><a class="skip" href="#main">${esc(c.skip)}</a><header class="wrap site-header">${brand(locale)}<nav class="main-nav" aria-label="${locale === 'zh' ? '主导航' : 'Main navigation'}">${nav.map(([href, t, current]) => `<a href="${href}"${current ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav><a class="language" href="${route(locale === 'zh' ? 'en' : 'zh', options.notFound ? '' : slug)}" hreflang="${locale === 'zh' ? 'en' : 'zh-CN'}" lang="${locale === 'zh' ? 'en' : 'zh-CN'}">${esc(c.otherLang)}</a></header><main id="main" tabindex="-1">${body}</main>${footer(locale, c)}</body></html>\n`;
 }
 function home(locale, c) {
   const o = overview[locale];
@@ -109,7 +115,7 @@ function home(locale, c) {
   <section class="get-section section" id="get"><div class="wrap"><div class="section-intro"><h2>${lines(o.getTitle)}</h2><p>${esc(o.getBody)}</p></div>${platforms(c)}<p class="platform-note">${esc(c.availability)}</p><div class="privacy-line"><p>${esc(o.privacyLine)}</p>${link(c.privacyLink, route(locale, 'privacy'))}</div><div class="actions">${button(o.primary, route(locale, 'download'))}${link(o.secondary, route(locale, 'guides/start'))}</div></div></section><section class="wrap section faq-layout"><h2>${esc(o.faqTitle)}</h2>${faq(o)}</section>${contact(locale, c)}`;
 }
 function article(locale, c, title, intro, sections, extra = '') {
-  return `${lead(title, intro)}<div class="wrap article-layout"><nav class="toc" aria-label="${locale === 'zh' ? '本页内容' : 'On this page'}">${sections.map(([h], i) => `<a href="#section-${i + 1}">${esc(h)}</a>`).join('')}</nav><article class="prose">${extra}${sections.map(([h, b], i) => `<section id="section-${i + 1}"><h2>${esc(h)}</h2><p>${esc(b)}</p></section>`).join('')}<div class="closing">${link(c.contactAction, mail(locale))}</div></article></div>`;
+  return `${lead(title, intro)}<div class="wrap article-layout"><nav class="toc" aria-label="${locale === 'zh' ? '本页内容' : 'On this page'}">${sections.map(([h], i) => `<a href="#section-${i + 1}">${esc(h)}</a>`).join('')}</nav><article class="prose">${extra}${sections.map(([h, b], i) => `<section id="section-${i + 1}"><h2>${esc(h)}</h2><p>${esc(b)}</p></section>`).join('')}<div class="closing">${link(c.contactAction, supportLink(locale))}</div></article></div>`;
 }
 
 if (path.dirname(out) !== site || path.basename(out) !== 'dist')
@@ -140,7 +146,7 @@ for (const relative of ['assets/mark.png', 'favicon.png', 'apple-touch-icon.png'
 const mark = (await sharp(brandSource).resize(72, 72).png().toBuffer()).toString('base64');
 for (const locale of ['en', 'zh']) {
   const titleLines = overview[locale].headline.split('\n');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630"><rect width="1200" height="630" fill="#f3f4ee"/><image x="76" y="62" width="56" height="56" xlink:href="data:image/png;base64,${mark}"/><text x="150" y="103" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="35" font-weight="800" fill="#1b1e19">OPENBAKA</text><text x="76" y="270" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="78" font-weight="750" letter-spacing="-2" fill="#1b1e19"><tspan x="76">${esc(titleLines[0])}</tspan><tspan x="76" dy="100">${esc(titleLines[1])}</tspan></text><path d="M76 442H1124" stroke="#d4d8cc"/><text x="76" y="512" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="25" fill="#59683e">${esc(overview[locale].socialSubtitle)}</text><text x="76" y="563" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="20" fill="#5e655b">${esc(new URL(config.origin).hostname)}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630"><rect width="1200" height="630" fill="#f3f4ee"/><image x="76" y="62" width="56" height="56" xlink:href="data:image/png;base64,${mark}"/><text x="150" y="103" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="35" font-weight="800" fill="#1b1e19">OPENBAKA</text><text x="76" y="270" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="78" font-weight="750" letter-spacing="-2" fill="#1b1e19"><tspan x="76">${esc(titleLines[0])}</tspan><tspan x="76" dy="100">${esc(titleLines[1])}</tspan></text><path d="M76 442H1124" stroke="#d4d8cc"/><text x="76" y="512" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="25" fill="#59683e">${esc(overview[locale].socialSubtitle)}</text><text x="76" y="563" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="20" fill="#5e655b">${esc(new URL(origin).hostname)}</text></svg>`;
   await sharp(Buffer.from(svg))
     .png()
     .toFile(path.join(out, `assets/social-${locale}.png`));
@@ -154,7 +160,7 @@ async function writePage(locale, slug, title, description, body) {
   const dir = path.join(out, route(locale, slug).slice(1));
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, 'index.html'), document(locale, slug, title, description, body));
-  urls.push(`${config.origin}${route(locale, slug)}`);
+  urls.push(`${origin}${route(locale, slug)}`);
 }
 for (const locale of ['en', 'zh']) {
   const docs = await loadDocs(locale);
@@ -190,7 +196,7 @@ for (const locale of ['en', 'zh']) {
     'download',
     c.downloadTitle,
     c.downloadIntro,
-    `${lead(c.downloadTitle, c.downloadIntro)}<div class="wrap page-content">${platforms(c, 2)}<div class="actions">${macDownload}${button(c.requestBuild, mail(locale, c.requestSubject), Boolean(macDownload))}${button(c.start, route(locale, 'guides/start'), true)}</div><p class="small">${esc(c.downloadNote)}</p><section class="section"><h2>${esc(c.requirementsTitle)}</h2><ul class="requirements">${c.requirements.map((v) => `<li>${esc(v)}</li>`).join('')}</ul></section><section class="section"><h2>${esc(c.releaseTitle)}</h2><p>${esc(c.releaseBody)}</p></section></div>`,
+    `${lead(c.downloadTitle, c.downloadIntro)}<div class="wrap page-content">${platforms(c, 2)}<div class="actions">${macDownload}${button(c.requestBuild, `${repository}/releases`, Boolean(macDownload))}${button(c.start, route(locale, 'guides/start'), true)}</div><p class="small">${esc(c.downloadNote)}</p><section class="section"><h2>${esc(c.requirementsTitle)}</h2><ul class="requirements">${c.requirements.map((v) => `<li>${esc(v)}</li>`).join('')}</ul></section><section class="section"><h2>${esc(c.releaseTitle)}</h2><p>${esc(c.releaseBody)}</p></section></div>`,
   );
   await writePage(
     locale,
@@ -228,6 +234,7 @@ for (const locale of ['en', 'zh']) {
   }
   const policy = privacyPolicy(c.lang, {
     supportEmail: config.supportEmail,
+    supportUrl,
     publisherDisplayName: config.publisher,
     privacyRevision: config.privacyRevision,
   });
@@ -240,14 +247,11 @@ for (const locale of ['en', 'zh']) {
     sections,
     `<p class="meta">${esc(c.revised)}: <time datetime="${policy.revision}">${policy.revision}</time></p>`,
   );
+  const address = esc(config.supportEmail || supportUrl);
+  const contactParagraph = `<p>${esc(policy.sections[0][1])}</p>`;
   privacy = privacy.replace(
-    esc(c.websitePrivacyBody),
-    `${esc(c.websitePrivacyBody)} <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare ${esc(c.privacy)}</a>`,
-  );
-  const emailPattern = config.supportEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  privacy = privacy.replace(
-    new RegExp(`(?<!mailto:)${emailPattern}`, 'g'),
-    `<a href="mailto:${config.supportEmail}">${config.supportEmail}</a>`,
+    contactParagraph,
+    contactParagraph.replace(address, `<a href="${esc(supportLink(locale))}">${address}</a>`),
   );
   await writePage(locale, 'privacy', policy.title, c.privacyIntro, privacy);
   await writePage(
@@ -255,14 +259,14 @@ for (const locale of ['en', 'zh']) {
     'support',
     c.supportTitle,
     c.supportIntro,
-    `${lead(c.supportTitle, c.supportIntro)}<div class="wrap page-content"><div class="actions">${button(config.supportEmail, mail(locale))}</div><p class="small">${esc(c.supportEmailNote)}</p><div class="feature-rows support-grid">${c.supportSteps.map(([h, b]) => `<section class="feature-row"><h2 class="support-heading">${esc(h)}</h2><p>${esc(b)}</p></section>`).join('')}</div><section class="section faq-layout"><h2>${esc(c.faqTitle)}</h2>${faq(c)}</section></div>`,
+    `${lead(c.supportTitle, c.supportIntro)}<div class="wrap page-content"><div class="actions">${button(supportLabel, supportLink(locale))}</div><p class="small">${esc(config.supportEmail ? c.supportEmailNote : c.supportIssueNote)}</p><div class="feature-rows support-grid">${c.supportSteps.map(([h, b]) => `<section class="feature-row"><h2 class="support-heading">${esc(h)}</h2><p>${esc(b)}</p></section>`).join('')}</div><section class="section faq-layout"><h2>${esc(c.faqTitle)}</h2>${faq(c)}</section></div>`,
   );
   await writePage(
     locale,
     'app-facts',
     c.factsTitle,
     c.factsIntro,
-    `${lead(c.factsTitle, c.factsIntro)}<div class="wrap page-content"><table class="facts-table"><caption class="visually-hidden">${esc(c.factsTitle)}</caption><tbody>${c.factRows.map(([h, b]) => `<tr><th scope="row">${esc(h)}</th><td>${esc(b)}</td></tr>`).join('')}<tr><th scope="row">${esc(c.support)}</th><td><a href="mailto:${config.supportEmail}">${config.supportEmail}</a></td></tr></tbody></table><div class="actions">${button(c.privacy, route(locale, 'privacy'), true)}${link(c.guides, route(locale, 'guides'))}</div></div>`,
+    `${lead(c.factsTitle, c.factsIntro)}<div class="wrap page-content"><table class="facts-table"><caption class="visually-hidden">${esc(c.factsTitle)}</caption><tbody>${c.factRows.map(([h, b]) => `<tr><th scope="row">${esc(h)}</th><td>${esc(b)}</td></tr>`).join('')}<tr><th scope="row">${esc(c.support)}</th><td><a href="${esc(supportLink(locale))}">${esc(supportLabel)}</a></td></tr></tbody></table><div class="actions">${button(c.privacy, route(locale, 'privacy'), true)}${link(c.guides, route(locale, 'guides'))}</div></div>`,
   );
 }
 await fs.writeFile(
@@ -278,7 +282,7 @@ await fs.writeFile(
 );
 await fs.writeFile(
   path.join(out, 'robots.txt'),
-  `User-agent: *\nAllow: /\nDisallow: /p2p/\nSitemap: ${config.origin}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\nDisallow: /p2p/\nSitemap: ${origin}/sitemap.xml\n`,
 );
 await fs.writeFile(
   path.join(out, '_redirects'),
@@ -305,7 +309,7 @@ await fs.writeFile(
 );
 await fs.writeFile(
   path.join(out, 'llms.txt'),
-  `# OPENBAKA\n\n${overview.en.description}\n\n- Free desktop client; user-supplied model services may charge.\n- Windows 11 x64 and macOS 15+ Apple silicon. Android phone automation, not iPhone.\n- Windows Store release in preparation; Mac preview outside the Mac App Store. No public installer links yet.\n- Comparison requests need a configured, tested workflow. No built-in product watchlist, price charts, or price-drop alerts.\n- Publisher: ${config.publisher}. Support/privacy/AI reports: ${config.supportEmail}.\n- App facts: ${config.origin}/app-facts/\n- Docs: ${config.origin}/docs/\n- Guides: ${config.origin}/guides/\n- Remote phone view: ${config.origin}/docs/remote/\n- Privacy: ${config.origin}/privacy/\n- 中文: ${config.origin}/zh/\n`,
+  `# OPENBAKA\n\n${overview.en.description}\n\n- Free desktop client; user-supplied model services may charge.\n- Windows 11 x64 and macOS 15+ Apple silicon. Android phone automation, not iPhone.\n- See GitHub Releases for available installers.\n- Comparison requests need a configured, tested workflow. No built-in product watchlist, price charts, or price-drop alerts.\n- Publisher: ${config.publisher}. Support/privacy/AI reports: ${config.supportEmail || supportUrl}.\n- App facts: ${origin}/app-facts/\n- Docs: ${origin}/docs/\n- Guides: ${origin}/guides/\n- Remote phone view: ${origin}/docs/remote/\n- Privacy: ${origin}/privacy/\n- 中文: ${origin}/zh/\n`,
 );
 await fs.writeFile(
   path.join(out, '_headers'),

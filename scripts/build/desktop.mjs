@@ -56,13 +56,15 @@ for (const directory of ['packages/host/src', 'packages/i18n', 'packages/shared/
     await fs.mkdir(path.dirname(target), { recursive: true });
     await fs.copyFile(file, target);
   }
-for (const file of ['docs/help.md', 'docs/help.en.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+for (const file of ['docs/help.md', 'docs/help.en.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']) {
   const target = path.join(projectRoot, 'dist', file);
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.copyFile(path.join(projectRoot, file), target);
 }
 await buildBrandAssets(projectRoot);
-await buildDistribution();
+await buildDistribution({
+  packaged: process.argv.includes('--package') || process.env.KAKA_PACKAGED === '1',
+});
 const manifest = await writeBuildManifest();
 console.log(
   `Desktop built: ${manifest.files.length} runtime files in dist; source ${manifest.sourceSnapshotId.slice(0, 16)}`,

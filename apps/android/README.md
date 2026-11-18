@@ -2,7 +2,7 @@
 
 This is the maintained Android application, not a generated helper APK. Open this directory in Android Studio. It uses Gradle 9.3.1, AGP 9.1.0 (built-in Kotlin), JDK 17+, and Android SDK 36. Android 8+ is supported.
 
-`./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug` builds and checks the app. `:network-probe:assembleDebug` builds the separate real-device acceptance application, so instrumentation never stops the production VPN. On Windows use `gradlew.bat`, or run `npm run build:android` at the repository root to build through the WSL devflow snapshot. Set the SDK through Android Studio, `ANDROID_HOME`, or an ignored `local.properties`. Debug signing uses the standard local development keystore. Release signing and publication are separate operations.
+`npm run build:android` from the repository root uses the platform's Gradle Wrapper, runs unit tests and lint, then stages the companion and network probe APKs with a build receipt. Set the SDK through Android Studio, `ANDROID_HOME`, or an ignored `local.properties`. The companion uses `io.github.leconio.openbaka.android`. The network probe has its own application ID so instrumentation leaves the companion VPN running. Debug signing uses the local development keystore.
 
 ## Layout
 

@@ -84,7 +84,7 @@ let app,
   passed = false;
 try {
   await device.adb(
-    ['install', '-r', path.resolve('.cache/runtime/win32-x64/network/kakabaka-network-probe.apk')],
+    ['install', '-r', path.resolve('.cache/runtime/win32-x64/network/openbaka-network-probe.apk')],
     { serial, timeout: 60000 },
   );
   app = await electron.launch({
@@ -162,7 +162,7 @@ try {
       '-e',
       'internet',
       'true',
-      'com.kakabaka.android.networkprobe/com.kakabaka.android.NetworkAcceptance',
+      'io.github.leconio.openbaka.android.networkprobe/com.kakabaka.android.NetworkAcceptance',
     ],
     { serial, timeout: 70000 },
   );
@@ -174,7 +174,7 @@ try {
     await fs.writeFile(path.join(out, 'failed-connectivity.txt'), await shell(['dumpsys', 'connectivity']));
     await fs.writeFile(
       path.join(out, 'failed-service.txt'),
-      await shell(['dumpsys', 'activity', 'services', 'com.kakabaka.android']),
+      await shell(['dumpsys', 'activity', 'services', 'io.github.leconio.openbaka.android']),
     );
   }
   await fs.writeFile(path.join(out, 'native-probe.json'), JSON.stringify(probe, null, 2));

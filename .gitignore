@@ -28,6 +28,7 @@ CLAUDE.md
 .DS_Store
 *.local.txt
 /build/
+/apps/android/**/build/
 .gradle/
 .kotlin/
 local.properties

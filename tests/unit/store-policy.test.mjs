@@ -204,15 +204,37 @@ test('Store channels cannot be listed, restored or invoked as WhatsApp', async (
   assert.ok(new Channels(host).adapters.has('whatsapp'));
 });
 
+test('packaged channels keep manual QQ credentials and block the QR login command', async () => {
+  const { host } = fixture();
+  host.distribution = { edition: 'direct', disabledChannels: ['whatsapp'], disabledQrLogins: ['qq'] };
+  const channels = new Channels(host);
+  const qq = channels.get('qq').publicState();
+  assert.equal(qq.qrLogin, false);
+  assert.deepEqual(
+    qq.fields.map(({ id }) => id),
+    ['appId', 'appSecret'],
+  );
+  await assert.rejects(channels.command('channels.login', { channelId: 'qq' }));
+  assert.equal(channels.adapters.has('whatsapp'), false);
+});
+
 test('manifest uses the configured Partner Center identity and privacy supports Store text or an actual HTTPS URL', async () => {
-  const profile = await storeProfile();
-  const manifest = storeManifest(profile, '0.4.1');
+  const template = await storeProfile();
+  const manifest = storeManifest(template, '0.4.1');
   assert.match(manifest, /Name="Example\.OPENBAKA"/);
   assert.match(manifest, /Publisher="CN=00000000-0000-0000-0000-000000000000"/);
   assert.match(manifest, /Version="0\.4\.1\.0"/);
   assert.match(manifest, /TrustLevel="mediumIL"/);
   assert.doesNotMatch(manifest, /allowElevation|unvirtualizedResources|runFullTrustAdmin/);
-  assert.throws(() => storeManifest(profile, '0.4.1.2'));
+  assert.throws(() => storeManifest(template, '0.4.1.2'));
+  assert.throws(() => validateStoreProfile(template, { submission: true }), /Partner Center/);
+  const profile = {
+    ...template,
+    storeId: '9TESTSTOREAB',
+    identityName: 'Fixture.Openbaka',
+    publisher: 'CN=12345678-1234-1234-1234-1234567890AB',
+    supportEmail: 'store@example.test',
+  };
   assert.doesNotThrow(() =>
     validateStoreProfile(
       { ...profile, privacyPolicyMode: 'store-text', privacyPolicyUrl: null },
@@ -236,6 +258,6 @@ test('manifest uses the configured Partner Center identity and privacy supports 
     /HTTPS/,
   );
   const html = privacyHtml(profile);
-  assert.ok(html.includes('support@example.com'));
+  assert.ok(html.includes('store@example.test'));
   assert.ok(html.includes('Ollama'));
 });

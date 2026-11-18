@@ -7,9 +7,12 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { t as tr } from '../../../i18n/src/index.mjs';
 import { needsPhoneNetwork, phoneShowsOffline, defaultPhoneNetwork } from '../phone-network-detection.mjs';
 
-export const phoneNetworkPackage = 'com.kakabaka.android';
-
-const activity = phoneNetworkPackage + '/.feature.network.DesktopConnectActivity';
+export const phoneNetworkPackage = 'io.github.leconio.openbaka.android';
+export const phoneNetworkApk = 'openbaka-android.apk';
+const networkComponent = `${phoneNetworkPackage}/com.kakabaka.android.feature.network`;
+const activity = `${networkComponent}.DesktopConnectActivity`;
+export const stopReceiver = `${networkComponent}.DesktopControlReceiver`;
+export const stopAction = `${phoneNetworkPackage}.STOP_NETWORK`;
 
 export function phoneNetworkRoute(value = 'direct') {
   if (!['native', 'direct', 'app-proxy'].includes(value)) throw Error(tr('host.chooseComputerNetwork'));

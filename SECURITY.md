@@ -6,7 +6,7 @@ Security fixes target the `main` branch. Release tags receive fixes only when a 
 
 ## Reporting a vulnerability
 
-Please report privately. Use GitHub Security Advisories on the repository when available, or contact the maintainer at the address listed in `site/site.config.json`. Do not open a public issue for a suspected vulnerability.
+Use [GitHub private vulnerability reporting](https://github.com/leconio/OPENBAKA/security/advisories/new) for suspected vulnerabilities. If the private form is unavailable, ask the maintainer for a private channel before sharing details.
 
 Include:
 

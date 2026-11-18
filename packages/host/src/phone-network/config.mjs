@@ -1,4 +1,12 @@
-import { fs, path, randomBytes, tr, phoneNetworkRoute, phoneNetworkUDP } from './context.mjs';
+import {
+  fs,
+  path,
+  randomBytes,
+  tr,
+  phoneNetworkApk,
+  phoneNetworkRoute,
+  phoneNetworkUDP,
+} from './context.mjs';
 import { findWirelessPhone } from '../wireless.mjs';
 
 export const configMethods = {
@@ -10,11 +18,10 @@ export const configMethods = {
       path.join(this.host.root, '.cache', 'runtime', `${process.platform}-${process.arch}`, 'network'),
     ].filter(Boolean);
     const directory = roots.find(
-      (root) =>
-        fs.existsSync(path.join(root, name)) && fs.existsSync(path.join(root, 'kakabaka-android.apk')),
+      (root) => fs.existsSync(path.join(root, name)) && fs.existsSync(path.join(root, phoneNetworkApk)),
     );
     return directory
-      ? { executable: path.join(directory, name), apk: path.join(directory, 'kakabaka-android.apk') }
+      ? { executable: path.join(directory, name), apk: path.join(directory, phoneNetworkApk) }
       : null;
   },
 

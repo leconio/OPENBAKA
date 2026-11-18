@@ -184,8 +184,22 @@ export const configMethods = {
           ...(stun ? { tcpSTUN: stun } : {}),
         });
         const transport = stun ? { tcpSTUN: cfg.tcpSTUN, udpSTUN: cfg.udpSTUN } : {};
-        next = cfg.apiKey
-          ? { enabled: true, broker: cfg.broker, key: await this.host.vault.seal(cfg.apiKey), ...transport }
+        let key;
+        if (cfg.apiKey) key = await this.host.vault.seal(cfg.apiKey);
+        else if (input.apiKey === undefined) {
+          const saved = this.host.state.remoteAccessConfig;
+          if (saved?.enabled === true) {
+            if (saved.broker === cfg.broker) key = saved.key;
+          } else {
+            const local = await this.localConfiguration();
+            if (local?.apiKey) {
+              const source = this.validateConfiguration(local);
+              if (source.broker === cfg.broker) key = await this.host.vault.seal(source.apiKey);
+            }
+          }
+        }
+        next = key
+          ? { enabled: true, broker: cfg.broker, key, ...transport }
           : { enabled: true, broker: cfg.broker, temporaryRooms: true, ...transport };
       }
       const previous = this.host.state.remoteAccessConfig;

@@ -6,7 +6,7 @@
 
 OPENBAKA 是一个**本地优先**的桌面手机助手。模型、凭据、聊天记录、长期记忆、文件工作区都留在你的电脑上；除了你自己部署的远程访问信令服务，没有 OPENBAKA 的公共后台。
 
-> OPENBAKA 是开源发行名。为保持升级和数据兼容，内部 npm 包名（`@kakabaka/*`）、Android applicationId（`com.kakabaka.android`）、桌面应用 ID（`com.example.kakabaka`）和 `KAKA_*` 环境变量仍沿用 `kakabaka`。
+> OPENBAKA 使用独立的桌面数据目录和应用 ID `io.github.leconio.openbaka`，Android 伴侣 ID 为 `io.github.leconio.openbaka.android`。开发接口沿用 `@kakabaka/*` 内部包名和 `KAKA_*` 环境变量。
 
 ![OPENBAKA 工作台](site/assets/app-zh.webp)
 
@@ -196,10 +196,9 @@ flowchart LR
 ### 从源码运行
 
 ```sh
-git clone https://github.com/your-github-name/OPENBAKA.git
+git clone https://github.com/leconio/OPENBAKA.git
 cd OPENBAKA
 npm ci
-npm run build
 npm start
 ```
 
@@ -213,7 +212,7 @@ npm start
 开发环境需要 ADB 和 scrcpy。可以：
 
 - 安装 Android platform-tools 和 scrcpy，然后在 **设置 → 诊断 → 组件** 里填写 ADB / scrcpy 可执行文件路径；或
-- 运行 `npm run runtime:download` 下载固定版本的工具，再通过 `npm run runtime:stage` 装配到运行目录。
+- 运行 `npm run runtime:download` 下载固定版本的工具，然后在设置中选择 `.cache/runtime/<platform>-<arch>/` 下的 ADB 和 scrcpy。要装配完整的桌面运行目录，按[打包步骤](#打包安装程序)准备 Go 组件和伴侣 APK。
 
 打包安装程序时会随包附带 ADB、scrcpy、P2P Host、Android 伴侣 App 和固定依赖，最终用户不需要另外安装这些工具。
 
@@ -230,16 +229,15 @@ npm start
 
 ### 手机端伴侣 App
 
-普通手机操作只需要 ADB + scrcpy，**不需要**安装额外 App。只有在使用**手机网络共享**时，桌面端才会在首次开启共享时把 `kakabaka-android.apk` 安装到手机，并请求 Android VPN 权限。
+普通手机操作只需要 ADB + scrcpy。首次启用**手机网络共享**时，桌面会安装 `openbaka-android.apk`，并请求 Android VPN 权限。
 
 从源码构建伴侣 App：
 
 ```sh
-cd apps/android
-./gradlew :app:assembleDebug
+npm run build:android
 ```
 
-需要 JDK 21 和 Android SDK。生成的 APK 在 `apps/android/app/build/outputs/apk/debug/`。桌面打包时把 APK 放到 `.cache/runtime/<platform>-<arch>/network/kakabaka-android.apk`，或使用 `npm run build:android`（当前主要面向项目的 CI 环境）。
+安装 JDK 17 或更高版本和 Android SDK 36，配置 `JAVA_HOME` 和 `ANDROID_HOME`。命令使用仓库内的 Gradle Wrapper，运行单测和 lint，并把伴侣 APK 和构建摘要放到 `.cache/runtime/<platform>-<arch>/network/`。
 
 ## 自建后台：远程访问信令与 STUN
 
@@ -384,7 +382,7 @@ curl -fsS https://mirror.example.com/p2p/api/health
 | `httpKeepalive` | HTTP 保活地址，`host:port` |
 | `scrcpyServerPath` | scrcpy-server 文件绝对路径 |
 
-`broker` 且没有 `apiKey` 时使用临时房间；填 `apiKey` 会使用需要宿主密钥的认证房间，值应与服务器 `keys/host` 一致。两者不要同时设置。
+只有 `broker` 时使用临时房间。在同一配置里加上 `apiKey` 可启用认证房间，值应与服务器 `keys/host` 一致。通过界面修改同一信令地址的 STUN 会保留这个密钥。
 
 ### 升级与回滚
 
@@ -406,7 +404,7 @@ npm run site:check
 npm run site:serve   # 本地预览 http://127.0.0.1:4180/
 ```
 
-修改 `site/site.config.json` 里的 `origin`、`publisher`、`supportEmail` 后，运行 `npm run release:info` 同步应用内的版本、帮助链接和支持邮箱。详见 [site/README.md](site/README.md)。
+部署前在 `site/site.config.json` 填写站点的 HTTPS `origin`，然后运行 `npm run release:info`。默认从 GitHub 仓库打开帮助、发布页和支持入口。详见 [site/README.md](site/README.md)。
 
 ### 可选：企业微信自建应用回调
 
@@ -426,34 +424,32 @@ npm run site:serve   # 本地预览 http://127.0.0.1:4180/
 
 ## 打包安装程序
 
-### Windows
-
-```powershell
-$env:KAKA_ADB = 'C:\Android\Sdk\platform-tools'
-$env:KAKA_SCRCPY = 'C:\Tools\scrcpy'
-npm run package:win
-```
-
-输出在 `artifacts/releases/<version>/`。本地测试包不要求代码签名；正式分发需要可信的 Windows 代码签名证书。先运行 `npm run build:p2p` 构建当前平台的 Go P2P Host，`npm run runtime:stage` 会校验协议版本、源码摘要和许可证。
-
-### macOS
-
-在 macOS 15+（与 Node 相同的架构）上准备 ADB 和官方静态 scrcpy，设置 `KAKA_ADB`、`KAKA_SCRCPY`，然后：
+需要 Node 24.22.1、Go 1.27.3、JDK 17+ 和 Android SDK 36。先在目标 Windows 或 macOS 上准备固定版本的工具和原生组件：
 
 ```sh
 npm ci
+npm run runtime:download
+npm run build:network
 npm run build:p2p
-npm run package:mac
+npm run build:android
 ```
+
+### Windows
+
+运行 `npm run package:win`。产物在 `artifacts/releases/<version>/`。公开分发使用可信的 Windows 代码签名证书。
+
+### macOS
+
+在 Apple 芯片的 macOS 15+ 上运行 `npm run package:mac`。
 
 正式分发需要 Developer ID Application 证书，并用 `xcrun notarytool` 公证、`xcrun stapler` 装订票据。
 
-### 发布前替换身份
+打包会校验伴侣 APK 与当前源码的摘要，并验证固定版本的本机依赖。桌面安装包支持通过 AppID 和 AppSecret 连接 QQ。QQ 扫码和 WhatsApp 仅在从源码运行时提供。详见 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
-开源仓库里的身份是占位符。正式发布前至少修改：
+### 分叉项目与商店发布
 
-- `apps/desktop/src/main/app-identity.cjs`：应用 ID、更新仓库 owner/repo。
-- `site/site.config.json`：发布者、支持邮箱、站点域名、版本和下载状态；修改后运行 `npm run release:info`。
+- 分叉发行时，在 `apps/desktop/src/main/app-identity.cjs`、Android Gradle 配置和桌面伴侣配置中设置自己的应用 ID。
+- 在 `site/site.config.json` 配置 GitHub 仓库、发布者和下载状态，修改后运行 `npm run release:info`。可按需配置站点域名和支持邮箱。
 - `config/windows-store.json` 和 `config/windows-store-listing.json`：如果你要发布 Microsoft Store 版，填写自己的 Partner Center 身份。
 - 签名、公证和更新发布都使用你自己的凭据；不要把证书、Token 或私钥提交到仓库。
 

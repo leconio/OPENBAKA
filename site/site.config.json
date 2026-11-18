@@ -1,11 +1,12 @@
 {
   "name": "OPENBAKA",
   "publisher": "OPENBAKA contributors",
-  "supportEmail": "support@example.com",
-  "origin": "https://example.com",
+  "repository": "leconio/OPENBAKA",
+  "supportEmail": "",
+  "origin": "",
   "version": "0.4.2",
   "stage": "preview",
-  "windows": { "status": "coming-soon", "storeId": "000000000000", "downloadUrl": null },
+  "windows": { "status": "coming-soon", "storeId": null, "downloadUrl": null },
   "mac": {
     "status": "preview",
     "downloadUrl": null

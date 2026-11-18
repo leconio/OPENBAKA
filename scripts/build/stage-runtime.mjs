@@ -1,7 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { buildRoot, clearOutput, runtimeCache, writeBuildManifest } from '../lib/layout.mjs';
+import {
+  androidSourceId,
+  buildRoot,
+  clearOutput,
+  hash,
+  runtimeCache,
+  writeBuildManifest,
+} from '../lib/layout.mjs';
 import { toolPins, verifyToolFiles } from './runtime-tools.mjs';
 import { p2pSourceId } from './p2p-host.mjs';
 import { engramRuntime, copyMemoryNotices } from './stage-memory.mjs';
@@ -23,12 +30,21 @@ const scrcpyFiles = (await fs.readdir(scrcpy)).filter(
       : (name === 'scrcpy-server' || /\.(exe|dll)$/i.test(name)) &&
         !['adb.exe', 'AdbWinApi.dll', 'AdbWinUsbApi.dll'].includes(name)),
 );
+const network = path.resolve(process.env.KAKA_NETWORK_RUNTIME || path.join(runtimeCache, 'network'));
+const companion = 'openbaka-android.apk';
+const androidBuild = await fs.readFile(path.join(network, 'android-build.json'), 'utf8').catch((error) => {
+  if (error.code !== 'ENOENT') throw error;
+  throw Error('Android companion is missing. Run npm run build:android.');
+});
+const android = JSON.parse(androidBuild);
+if (
+  android.sourceSnapshotId !== (await androidSourceId()) ||
+  android.artifacts?.find(({ name }) => name === companion)?.sha256 !==
+    hash(await fs.readFile(path.join(network, companion)))
+)
+  throw Error('Android companion does not match this source. Run npm run build:android.');
 const runtime = [
-  [
-    'network',
-    path.resolve(process.env.KAKA_NETWORK_RUNTIME || path.join(runtimeCache, 'network')),
-    [executable('kaka-network'), 'kakabaka-android.apk', 'LICENSE.gvisor', 'THIRD_PARTY_LICENSES.txt'],
-  ],
+  ['network', network, [executable('kaka-network'), companion, 'LICENSE.gvisor', 'THIRD_PARTY_LICENSES.txt']],
   [
     'platform-tools',
     adb,

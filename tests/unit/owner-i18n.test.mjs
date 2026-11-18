@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { releaseInfo } from '../../packages/shared/src/release-info.mjs';
+import { officialUrl } from '../../packages/shared/src/site.mjs';
 
 test('the Go owner page catalogs are complete and cover every used key', async () => {
   const source = await fs.readFile('packages/p2p-host/owner-i18n.js', 'utf8');
@@ -19,8 +20,8 @@ test('the Go owner page catalogs are complete and cover every used key', async (
   const keys = Object.keys(catalogs['zh-CN']).sort();
   assert.deepEqual(Object.keys(catalogs.en).sort(), keys);
   assert.equal(siteOrigin, releaseInfo.origin);
-  assert.equal(siteUrl('/support/'), releaseInfo.origin + '/zh/support/');
-  assert.equal(siteUrl('/guides/share/'), releaseInfo.origin + '/zh/guides/share/');
+  assert.equal(siteUrl('/support/'), officialUrl('/support/', 'zh-CN'));
+  assert.equal(siteUrl('/guides/share/'), officialUrl('/guides/share/', 'zh-CN'));
 
   const parameters = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
   for (const key of keys) {

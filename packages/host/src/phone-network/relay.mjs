@@ -1,4 +1,13 @@
-import { randomBytes, createInterface, delay, tr, phoneNetworkPackage, activity } from './context.mjs';
+import {
+  randomBytes,
+  createInterface,
+  delay,
+  tr,
+  phoneNetworkPackage,
+  activity,
+  stopReceiver,
+  stopAction,
+} from './context.mjs';
 
 function mappedPort(mappings, remote) {
   for (const line of mappings.split(/\r?\n/)) {
@@ -255,15 +264,7 @@ export const relayMethods = {
 
   async stopAndroid(serial, signal, connection) {
     await this.host.device.shell(
-      [
-        'am',
-        'broadcast',
-        '--receiver-foreground',
-        '-n',
-        phoneNetworkPackage + '/.feature.network.DesktopControlReceiver',
-        '-a',
-        'com.kakabaka.android.STOP_NETWORK',
-      ],
+      ['am', 'broadcast', '--receiver-foreground', '-n', stopReceiver, '-a', stopAction],
       { serial, connection, signal, timeout: 8000 },
     );
   },

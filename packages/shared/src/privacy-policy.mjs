@@ -1,6 +1,6 @@
 export function privacyPolicy(locale, profile) {
   const en = locale === 'en' || locale?.startsWith('en-');
-  const contact = profile.supportEmail;
+  const contact = profile.supportEmail || profile.supportUrl;
   return {
     title: en ? 'OPENBAKA Privacy Policy' : 'OPENBAKA 隐私政策',
     revision: profile.privacyRevision,
@@ -8,7 +8,9 @@ export function privacyPolicy(locale, profile) {
       ? [
           [
             'Contact',
-            `${profile.publisherDisplayName} publishes and maintains OPENBAKA. For privacy requests, support, or reports of inappropriate AI content, email ${contact}.`,
+            profile.supportEmail
+              ? `${profile.publisherDisplayName} publishes and maintains OPENBAKA. For privacy requests, support, or reports of inappropriate AI content, email ${contact}.`
+              : `${profile.publisherDisplayName} publishes and maintains OPENBAKA. General support is available at ${contact}. Ask the maintainer for a private contact before sharing personal information.`,
           ],
           [
             'What the app does',
@@ -28,15 +30,17 @@ export function privacyPolicy(locale, profile) {
           ],
           [
             'Connected services',
-            'Connecting a chat channel sends authentication and message data to that service. After you allow a conversation, its messages can start tasks and replies can return through that channel. Local file access is separately controlled. Remote phone sharing uses your configured signaling service; phone media travels between the connected peers. The phone network feature routes phone traffic through this computer when enabled. These services have their own terms and privacy policies. The Microsoft Store first release does not include WhatsApp access.',
+            'Connecting a chat channel sends authentication and message data to that service. After you allow a conversation, its messages can start tasks and replies can return through that channel. Local file access is separately controlled. Remote phone sharing uses your configured signaling service; phone media travels between the connected peers. The phone network feature routes phone traffic through this computer when enabled. These services have their own terms and privacy policies. WhatsApp is available when running from source.',
           ],
           [
             'Retention and deletion',
-            'Use the app’s data settings to clear conversation history, screenshots or logs, or open the local data folder to manage your files. Stop tasks and disconnect channels before removing data. Back up anything you need before uninstalling or resetting the Store app. Exported files and backups must be deleted separately. To request deletion of support correspondence, email the contact above.',
+            'Use the app’s data settings to clear conversation history, screenshots or logs, or open the local data folder to manage your files. Stop tasks and disconnect channels before removing data. Back up anything you need before uninstalling or resetting the Store app. Exported files and backups must be deleted separately. Contact the maintainer to request deletion of support correspondence.',
           ],
           [
             'Support and AI content reports',
-            'The report form opens an email draft containing only the text you enter and the app version. The app does not automatically attach conversations, screenshots, diagnostic archives or API keys. Review the draft and send it yourself. We use the information you submit to investigate and respond; share only what is needed. AI output can be inaccurate or inappropriate: review it before sending messages, operating devices, or making decisions.',
+            profile.supportEmail
+              ? 'The report form opens an email draft containing only the text you enter and the app version. The app does not automatically attach conversations, screenshots, diagnostic archives or API keys. Review the draft and send it yourself. We use the information you submit to investigate and respond; share only what is needed.'
+              : 'Reports shared on public GitHub issues can be read by other people. Include only information suitable for public disclosure. Use a private channel for sensitive reports.',
           ],
           [
             'International processing and changes',
@@ -46,7 +50,9 @@ export function privacyPolicy(locale, profile) {
       : [
           [
             '联系我们',
-            `${profile.publisherDisplayName} 发布和维护 OPENBAKA。隐私请求、使用支持或 AI 不当内容举报，请发送邮件至 ${contact}。`,
+            profile.supportEmail
+              ? `${profile.publisherDisplayName} 发布和维护 OPENBAKA。隐私请求、使用支持或 AI 不当内容举报，请发送邮件至 ${contact}。`
+              : `${profile.publisherDisplayName} 发布和维护 OPENBAKA。一般使用问题可在 ${contact} 提出。涉及个人信息时，请先向维护者索取私下联系方式。`,
           ],
           [
             '应用用途',
@@ -66,15 +72,17 @@ export function privacyPolicy(locale, profile) {
           ],
           [
             '接入服务',
-            '连接聊天渠道时，身份验证及消息数据会发送给该服务。你授权的对话可触发任务，回复可经该渠道返回；本地文件访问需另行开启。远程查看手机使用你配置的信令服务，手机媒体在连接的双方之间传输。启用手机网络功能后，手机流量会经这台电脑转发。各项服务适用各自的条款和隐私政策。Microsoft Store 首版不包含 WhatsApp 接入。',
+            '连接聊天渠道时，身份验证及消息数据会发送给该服务。你授权的对话可触发任务，回复可经该渠道返回；本地文件访问需另行开启。远程查看手机使用你配置的信令服务，手机媒体在连接的双方之间传输。启用手机网络功能后，手机流量会经这台电脑转发。各项服务适用各自的条款和隐私政策。从源码运行时可使用 WhatsApp。',
           ],
           [
             '保留与删除',
-            '可在应用的数据设置中清理会话、截图或日志，也可打开本机数据目录管理文件。删除前请停止任务并断开渠道。卸载或重置商店应用前，请先备份需要保留的内容。导出文件和备份需要单独删除。如需删除你提交的支持邮件，请联系上述邮箱。',
+            '可在应用的数据设置中清理会话、截图或日志，也可打开本机数据目录管理文件。删除前请停止任务并断开渠道。卸载或重置商店应用前，请先备份需要保留的内容。导出文件和备份需要单独删除。需要删除你提交的支持信息时，请联系维护者。',
           ],
           [
             '支持与 AI 内容举报',
-            '举报表单会打开邮件草稿，只包含你填写的文字和应用版本。应用不会自动附加会话、截图、诊断包或 API Key。请核对草稿后自行发送。我们仅使用你提交的必要信息调查和回复。AI 输出可能不准确或不恰当；发送消息、操作设备或据此作决定前，请自行核对。',
+            profile.supportEmail
+              ? '举报表单会打开邮件草稿，只包含你填写的文字和应用版本。应用不会自动附加会话、截图、诊断包或 API Key。请核对草稿后自行发送。我们仅使用你提交的必要信息调查和回复。'
+              : '公开的 GitHub issue 可被他人阅读。请仅提交可以公开的信息，通过私下渠道报告敏感内容。',
           ],
           [
             '跨境处理与政策变更',

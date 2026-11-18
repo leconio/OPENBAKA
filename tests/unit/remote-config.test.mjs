@@ -1,6 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RemoteAccess } from '../../packages/host/src/remote-access.mjs';
+import { handle } from '../../packages/host/src/commands/settings.mjs';
+
+test('saving STUN keeps the host key bound to its existing broker', async () => {
+  const broker = 'https://broker.example.test/p2p';
+  for (const keySource of ['saved', 'file']) {
+    const key = 'fixture-host-key';
+    const host = {
+      state: {},
+      persist: async () => {},
+      changed() {},
+      vault: { seal: async (text) => 'sealed:' + text, open: async (text) => text.slice(7) },
+    };
+    const remote = (host.remoteAccess = new RemoteAccess(host, { env: {} }));
+    remote.components = async () => ({});
+    remote.checkNetwork = async () => remote.readiness;
+    remote.localConfiguration = async () => (keySource === 'file' ? { broker, apiKey: key } : null);
+    if (keySource === 'saved') await remote.saveConfiguration({ broker, apiKey: key });
+
+    const snapshot = await handle(host, 'settings.network.mirror.save', {
+      broker: broker + '/',
+      stun: 'stun.example.test:5349',
+    });
+    const cfg = await remote.configuration();
+    assert.equal(cfg.apiKey, key);
+    assert.equal(cfg.tcpSTUN, 'stun.example.test:5349');
+    assert.ok(!JSON.stringify(snapshot).includes(key));
+
+    await handle(host, 'settings.network.mirror.save', { broker: 'https://new.example.test/p2p' });
+    assert.equal((await remote.configuration()).temporaryRooms, true);
+    assert.equal(host.state.remoteAccessConfig.key, undefined);
+  }
+});
 
 test('remote configuration seals each instance key and never projects it into readiness', async () => {
   const host = {

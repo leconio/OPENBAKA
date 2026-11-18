@@ -8,9 +8,12 @@ const root = path.resolve(import.meta.dirname, '../..');
 const configPath = path.join(root, 'site/site.config.json');
 const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
 const check = process.argv.includes('--check');
+if (!/^[a-z\d][a-z\d-]*\/[a-z\d_.-]+$/i.test(config.repository))
+  throw Error('Set the GitHub repository as owner/name in site/site.config.json');
 
 const info = {
   origin: config.origin,
+  repository: config.repository,
   version: config.version,
   stage: config.stage,
   windows: config.windows,
@@ -24,6 +27,23 @@ const prettierOptions = {
   ...(await prettier.resolveConfig(path.join(root, '.prettierrc.json'))),
   parser: 'babel',
 };
+const ownerFile = path.join(root, 'packages/p2p-host/owner-i18n.js');
+const ownerSource = await fs.readFile(ownerFile, 'utf8');
+const ownerMetadata =
+  /(?<=\/\/ Begin generated site metadata\.[\r\n]+)[\s\S]*?(?=  \/\/ End generated site metadata\.)/;
+if (!ownerMetadata.test(ownerSource)) throw Error('Missing generated site metadata markers in owner-i18n.js');
+const ownerContent = await prettier.format(
+  ownerSource.replace(
+    ownerMetadata,
+    '  const siteOrigin = ' +
+      JSON.stringify(info.origin) +
+      ';\n' +
+      '  const siteRepository = ' +
+      JSON.stringify('https://github.com/' + info.repository) +
+      ';\n',
+  ),
+  prettierOptions,
+);
 const outputs = [
   {
     file: path.join(root, 'packages/shared/src/release-info.mjs'),
@@ -50,6 +70,7 @@ if (check) {
   ]
     .filter(([, value]) => JSON.stringify(value) !== JSON.stringify(info))
     .map(([file]) => file);
+  if (ownerSource.replaceAll('\r\n', '\n') !== ownerContent) stale.push('packages/p2p-host/owner-i18n.js');
   if (stale.length) {
     console.error(`Release info is stale. Run npm run release:info:\n- ${stale.join('\n- ')}`);
     process.exit(1);
@@ -60,5 +81,6 @@ if (check) {
     await fs.mkdir(path.dirname(output.file), { recursive: true });
     await fs.writeFile(output.file, output.content);
   }
+  await fs.writeFile(ownerFile, ownerContent);
   console.log('Release info generated from site/site.config.json.');
 }

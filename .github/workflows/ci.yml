@@ -42,10 +42,9 @@ jobs:
         run: |
           (cd packages/network-host && go test ./...)
           (cd packages/p2p-host && go test ./...)
-          (cd apps/android && bash gradlew :app:assembleDebug :network-probe:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon)
+          npm run build:android
           npm run build:network
           npm run build:p2p
-          node --input-type=module -e "import {copyFile,mkdir} from 'node:fs/promises'; const out='.cache/runtime/'+process.platform+'-'+process.arch+'/network'; await mkdir(out,{recursive:true}); await copyFile('apps/android/app/build/outputs/apk/debug/app-debug.apk',out+'/kakabaka-android.apk');"
       - name: Download and verify pinned native phone tools
         run: npm run runtime:download
       - name: Verify native long-term memory without model downloads

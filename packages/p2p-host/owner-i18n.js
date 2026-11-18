@@ -407,10 +407,18 @@
     return value;
   }
 
-  const siteOrigin = 'https://example.com';
+  // Begin generated site metadata.
+  const siteOrigin = '';
+  const siteRepository = 'https://github.com/leconio/OPENBAKA';
+  // End generated site metadata.
   function siteUrl(pathname = '/') {
     const prefix = locale === 'zh-CN' ? '/zh' : '';
-    return siteOrigin + prefix + (pathname.startsWith('/') ? pathname : '/' + pathname);
+    const pathnameWithSlash = pathname.startsWith('/') ? pathname : '/' + pathname;
+    if (siteOrigin) return siteOrigin + prefix + pathnameWithSlash;
+    if (pathnameWithSlash === '/support/') return siteRepository + '/issues';
+    if (pathnameWithSlash === '/guides/share/')
+      return siteRepository + '/blob/main/docs/phone-network-sharing.md';
+    return siteRepository;
   }
 
   let stored = null;

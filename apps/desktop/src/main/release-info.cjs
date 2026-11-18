@@ -1,11 +1,12 @@
 // Generated from site/site.config.json by npm run release:info.
 module.exports = Object.freeze({
-  origin: 'https://example.com',
+  origin: '',
+  repository: 'leconio/OPENBAKA',
   version: '0.4.2',
   stage: 'preview',
   windows: {
     status: 'coming-soon',
-    storeId: '000000000000',
+    storeId: null,
     downloadUrl: null,
   },
   mac: {
@@ -13,6 +14,6 @@ module.exports = Object.freeze({
     downloadUrl: null,
   },
   privacyRevision: '2026-11-09',
-  supportEmail: 'support@example.com',
+  supportEmail: '',
   publisher: 'OPENBAKA contributors',
 });

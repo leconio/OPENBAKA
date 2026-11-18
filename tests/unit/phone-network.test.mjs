@@ -721,6 +721,14 @@ test('a relay crash stops its Android service and cleanup is serialized before r
   finish();
   await replacement;
   assert.notEqual(f.network.sessions.get('usb-phone'), old);
-  assert.ok(f.calls.some((args) => args.includes('com.kakabaka.android.STOP_NETWORK')));
+  assert.ok(
+    f.calls.some(
+      (args) =>
+        args.includes('io.github.leconio.openbaka.android.STOP_NETWORK') &&
+        args.includes(
+          'io.github.leconio.openbaka.android/com.kakabaka.android.feature.network.DesktopControlReceiver',
+        ),
+    ),
+  );
   assert.equal(f.network.sessions.get('usb-phone').wanted, true);
 });

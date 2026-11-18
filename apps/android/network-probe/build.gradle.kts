@@ -4,7 +4,7 @@ android {
     namespace = "com.kakabaka.android.networkprobe"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.kakabaka.android.networkprobe"
+        applicationId = "io.github.leconio.openbaka.android.networkprobe"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

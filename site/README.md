@@ -25,7 +25,7 @@ The preview is served at `http://127.0.0.1:4180/`; set `KAKA_SITE_PORT` to chang
 - `site.config.json`: publisher, support address, canonical origin, version and availability.
 - `assets/`: optimized screenshots with provenance sidecars.
 
-`site.config.json` is also the source for the app's release metadata. After editing it, run `npm run release:info` at the repository root and commit both generated files. In-app help and site links use `origin`, so set it to the address where you publish this site, or leave the placeholder and adjust the help links.
+`site.config.json` is also the source for the app's release metadata. After editing it, run `npm run release:info` at the repository root and commit both generated files. The app links to the configured GitHub repository by default. Set `origin` to the site's HTTPS address before hosting `site/dist`.
 
 ## Deploy
 
