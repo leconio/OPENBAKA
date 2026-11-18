@@ -1,0 +1,18 @@
+{
+  "storeId": "000000000000",
+  "identityName": "Example.OPENBAKA",
+  "publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "publisherDisplayName": "OPENBAKA contributors",
+  "packageFamilyName": "Example.OPENBAKA_0000000000000",
+  "supportEmail": "support@example.com",
+  "websiteUrl": "https://example.com/",
+  "privacyPolicyUrl": "https://example.com/privacy/",
+  "privacyPolicyMode": "url",
+  "privacyRevision": "2026-11-08",
+  "accountType": "individual",
+  "accountRegion": "CN",
+  "price": "free",
+  "markets": "all",
+  "includeChina": true,
+  "disabledChannels": ["whatsapp"]
+}

@@ -1,0 +1,46 @@
+# Dependencies and generated output
+node_modules/
+/dist/
+/site/dist/
+/apps/p2p-web/dist/
+/apps/p2p-worker/.wrangler/
+/apps/p2p-worker/artifacts/
+/artifacts/
+/.cache/
+*.tsbuildinfo
+
+# Local app state, SDK inputs, evidence and upstream archives
+/.kaka/
+/.devflow/
+/runtime/
+/reference/
+.impeccable/review/
+
+# Local assistant/tool configuration
+.superpowers/
+.claude/
+.omc/
+CLAUDE.md
+
+# Editor, OS and legacy local build caches
+.idea/
+*.iml
+.DS_Store
+*.local.txt
+/build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key

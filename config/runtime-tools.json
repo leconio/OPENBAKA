@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "platforms": {
+    "darwin-arm64": {
+      "engram": {
+        "version": "3.7.0",
+        "url": "https://github.com/Gentleman-Programming/engram/releases/download/v3.7.0/engram_3.7.0_darwin_arm64.tar.gz",
+        "bytes": 7994478,
+        "sha256": "22df56a58fb96ba301b9e7b76d542c40d3c50a3d61e43c3fc914d3c5bc8b1a0c",
+        "folder": ".",
+        "files": { "engram": "d41c8ba08beabc44fd0efcc304f60fb45c0f781d4296aefd8d57e3f8a568b5ef" }
+      },
+      "platform-tools": {
+        "url": "https://dl.google.com/android/repository/platform-tools_r37.0.2-darwin.zip",
+        "bytes": 16516152,
+        "sha1": "6f86aa58ba42dd4bfe27477f3f11c09edc3ebe3f",
+        "kind": "platform-tools",
+        "sha256": "de86d62321ad38049d488fb1854c7b9a29f7e1b17e8dfb597c304b038cc37ae7",
+        "folder": "platform-tools",
+        "files": {
+          "mke2fs": "65aa9e2922a29ed9c2a0ad41d07ed2ea286a8124519f2c88d1972755061a5c8c",
+          "lib64/libc++.dylib": "44014f0011038d9b2c4a26bd8adb2962bc6d7ce42b7933e147e474dde45247d8",
+          "make_f2fs_casefold": "dab78ef07c5dec8075ced84d3a3177d2e9629dc5bca35dd035d91e07208aa2d8",
+          "source.properties": "900f0df9c24ff27f7a97e966101af5de125569a3e58c434c770e5bb4095e80b2",
+          "mke2fs.conf": "ad58a58dcdd24d85055814ca9cac67db89d4e67c434e96774bdce0d0a007d067",
+          "adb": "ea8c9743b1fa97fbabbb6629726f60528725322328dcf86050aed86afe4bb5ff",
+          "etc1tool": "9e3452746cfdaf53afd4c8f3affe5150cc51c72dce0eb09a352bd4be618754b5",
+          "fastboot": "c6cb7013c9e4568f5e6e1f7a392c62304665093bedf4134719c00cd5251d198c",
+          "make_f2fs": "77af6b09825617198bd7e345ec96c2010151ecf4d4fd645ac302098f2003339d",
+          "sqlite3": "100786e60ba7ba16dfb2321431a48aeeda90d42834bd0fbfe334f25d68ea5b52",
+          "hprof-conv": "1b0e45805b1a2a4ff1a6b8f94ab2fb2b927430c876ddc81efb0d31ca50cd4927",
+          "NOTICE.txt": "4bb69d666c27e0d020613e9add9dbe3881aa826b6c4e3641821835616bf76ffb"
+        }
+      },
+      "scrcpy": {
+        "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-macos-aarch64-v5.0.1.tar.gz",
+        "bytes": 12565912,
+        "sha256": "33611e51977a8289e2e124b220f727895181ef2eb9060e0987a4dc2db9cf0d6b",
+        "kind": "scrcpy",
+        "sha1": "9e0cbcdbf9cae24d5b7e6f55625a6a7632a3f700",
+        "folder": "scrcpy-macos-aarch64-v5.0.1",
+        "files": {
+          "scrcpy.1": "dde24c3970c8ce81cc37a291730bbf97141a45ba2f0d57aa229b01ad5b60efb6",
+          "scrcpy.png": "8e8ca237898faa16014cdd118396af53405b423f3db0508c50cc3edce08eb313",
+          "LICENSE": "01c12035bf35af37241298dc7ad538eb2a07e5c940437bc6876feeaa9d1951d0",
+          "scrcpy-server": "764eb6f79811d5211fe9df341120882ba9994c7a61b897d7bf3fb662e53bc536",
+          "scrcpy": "ca282908e7ffa81e849276eefeced14f2f38ead9c51527e91a17d63a0526aecc",
+          "disconnected.png": "e394873cd3e2cc3ab0cca6212b10ed2a8a0fad11a05675c8a9fa6f26f3ae12c0",
+          "adb": "1811e253b21b12cbfda7201ebaf86c10e7ddcb5c606a7a81f7c82b4c429c2d3b"
+        }
+      }
+    },
+    "win32-x64": {
+      "engram": {
+        "version": "3.7.0",
+        "url": "https://github.com/Gentleman-Programming/engram/releases/download/v3.7.0/engram_3.7.0_windows_amd64.zip",
+        "bytes": 8577456,
+        "sha256": "0798d5805e7128c52bd4121bdef0a25c8712b7edf55129fb9f8789c1c0ec2013",
+        "folder": ".",
+        "files": { "engram.exe": "357069fd2ee3b6c09782fc26db70d3ae70390b65da2a2667b1c1d74ff6d2daff" }
+      },
+      "platform-tools": {
+        "url": "https://dl.google.com/android/repository/platform-tools_r37.0.2-win.zip",
+        "bytes": 8239125,
+        "sha1": "d7ee482b3874f1e0d6d5dca135f6bd58f5716db0",
+        "kind": "platform-tools",
+        "sha256": "6d93a5e63bc1654b70b7b94bec5c6ab46db113df0265beb314055dd253772b58",
+        "folder": "platform-tools",
+        "files": {
+          "adb.exe": "33d55f38b85842c2dab9eb1379a34eb0f717d6baac9ed294d3d0abe59c893beb",
+          "AdbWinApi.dll": "b4adeebb09862de84c2f142da20cb8049d4aabcd074a5c2aee5ec918f5532fde",
+          "AdbWinUsbApi.dll": "91fec43e4dff173c315b34645dd21d2dc1e5995b1db32e2d3911baf92daccca4",
+          "etc1tool.exe": "05e562e7a7ac966198df6c61d93960066bf04f1741274b14822aa8189e7cfc5b",
+          "fastboot.exe": "b7ea0722bd18a7e55b724603379b26d5d3820be860c7634c7b740e6954484ef4",
+          "hprof-conv.exe": "e09e98e6f6791c04671c2cbc923000b19684a7020bf2e29398232de1f827db96",
+          "libwinpthread-1.dll": "705650f94279c51cf427faff457403015bbdb2c9899778b77f9fa88e74f31e4c",
+          "make_f2fs.exe": "463d6bca4b21eefa36955aa3ea72bd9e56b2a66e4cd5d54ebdda642aee2fbea8",
+          "make_f2fs_casefold.exe": "bffcfc233ecce46224e29964f1fad3f4902bfca2cb565c89eeeb89ed610c685f",
+          "mke2fs.conf": "ad58a58dcdd24d85055814ca9cac67db89d4e67c434e96774bdce0d0a007d067",
+          "mke2fs.exe": "e2768b15ac6fe785296f0f1bd7d80973ef98ed801d706e1fe145d5abcfd08cf5",
+          "NOTICE.txt": "50ba5419a9e1f9e1236dec2aabb18c0a179d225e29155567c9b0baf2fc94a302",
+          "source.properties": "900f0df9c24ff27f7a97e966101af5de125569a3e58c434c770e5bb4095e80b2",
+          "sqlite3.exe": "172bbafd214da36717152d6d9fc7f519ea1721c4935939d958623ec46459eaf7"
+        }
+      },
+      "scrcpy": {
+        "url": "https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip",
+        "bytes": 11264634,
+        "sha256": "b12a2c4ee8be317422451fc7dcf8ee20a71b5ea7ef9ad73ddd825a25316227a5",
+        "kind": "scrcpy",
+        "sha1": "59b4327f59b0eb31a8aa51b7884513a30f414e57",
+        "folder": "scrcpy-win64-v5.0.1",
+        "files": {
+          "AdbWinApi.dll": "c1d653030b4bde65d3e07e4d0b0979e17be56df1436cdd15528630f27808050d",
+          "scrcpy.exe": "64bcee493d9243dab1e84093928014348738e31f3225e67558210e6b6cfb9cd6",
+          "AdbWinUsbApi.dll": "0710e894d9b40f71a670c13c694079d564c92c1279da382cfe4850983aaebe1b",
+          "avutil-61.dll": "52eb504ced0ea6d9e936d348df51c8aaeec1cae8fa4a7dba339fea87d7cce725",
+          "scrcpy.png": "8e8ca237898faa16014cdd118396af53405b423f3db0508c50cc3edce08eb313",
+          "open_a_terminal_here.bat": "843758795a84d0d035a7d277ad29cc1ff1702048b4b61ae74b9e3439ae683423",
+          "scrcpy-server": "764eb6f79811d5211fe9df341120882ba9994c7a61b897d7bf3fb662e53bc536",
+          "avcodec-63.dll": "159928e3bbe7beaca046ccf831fdf44f1e5559c0e63417f007889a6bb2c5de88",
+          "avformat-63.dll": "4dbb0c1c8262f7ae45e7edc4866e26f53b358bf4fc7a0b971f15d1f2d7baf22f",
+          "swresample-7.dll": "7b57e891bf09c43422d79f98cf9d1830c4b1d48a251423ce5fb8c2048eb8fc1e",
+          "disconnected.png": "e394873cd3e2cc3ab0cca6212b10ed2a8a0fad11a05675c8a9fa6f26f3ae12c0",
+          "libusb-1.0.dll": "0c82e969c046d816507a2fe1e57253a334cb203bd6ea223194ad17c007154f32",
+          "SDL3.dll": "288aaf5b4f246bd84c276351867e3132cfcd9b0a9d25fb679c8d94b30cdf333e",
+          "LICENSE.txt": "01c12035bf35af37241298dc7ad538eb2a07e5c940437bc6876feeaa9d1951d0",
+          "adb.exe": "b4a6b455702684652cccf7b46258b29e653538904359a58fd4931cf3ef286b3f",
+          "scrcpy-noconsole.vbs": "3ccda94c161f18cef07c50d4d3c4913eb883d4b0fe3b939c35fae52784fb1d2b"
+        }
+      }
+    }
+  }
+}

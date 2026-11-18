@@ -1,0 +1,152 @@
+.custom-window-chrome {
+  --sidebar-width: 200px;
+  --window-bar-height: env(titlebar-area-height, 46px);
+  display: flex;
+  flex-direction: column;
+  background: var(--side);
+}
+.custom-window-chrome #app {
+  min-height: 0;
+  height: calc(100% - var(--window-bar-height));
+  flex: 1;
+}
+.custom-window-chrome .shell {
+  overflow: hidden;
+}
+.custom-window-chrome .main {
+  border-left: 1px solid var(--line);
+  border-top-left-radius: 12px;
+  overflow: hidden;
+}
+#window-bar {
+  display: flex;
+  container: app-header / inline-size;
+  align-items: center;
+  gap: 6px;
+  width: min(calc(100% - 138px), env(titlebar-area-width, calc(100% - 138px)));
+  min-width: 0;
+  height: var(--window-bar-height);
+  flex-shrink: 0;
+  padding-right: 8px;
+  position: relative;
+  z-index: 22;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+.window-brand-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: var(--sidebar-width);
+  flex: none;
+  padding: 0 8px 0 12px;
+}
+#window-bar.sidebar-collapsed .window-brand-cell {
+  width: var(--sidebar-rail-width);
+  padding: 0 4px;
+}
+.window-menus,
+.window-navigation,
+.window-heading,
+.window-actions,
+.window-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.window-navigation,
+.window-actions {
+  gap: 4px;
+  flex: none;
+}
+.window-heading {
+  flex: 1;
+  gap: 9px;
+}
+.window-actions {
+  margin-left: auto;
+}
+.window-brand,
+.window-tool {
+  height: 32px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--muted);
+  background: transparent;
+  -webkit-app-region: no-drag;
+}
+.window-brand {
+  padding: 0;
+  gap: 7px;
+}
+.window-brand-symbol {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.window-brand .brand-wordmark {
+  width: 105px;
+}
+.window-brand > svg {
+  width: 10px;
+  height: 10px;
+  transform: rotate(90deg);
+}
+.window-brand-cell > .window-tool {
+  margin-left: auto;
+}
+.window-tool {
+  width: 30px;
+  min-width: 30px;
+  padding: 5px;
+}
+.window-tool svg {
+  width: 18px;
+  height: 18px;
+}
+#window-bar button,
+#window-bar select,
+#window-bar summary,
+#window-bar a,
+#window-bar details {
+  -webkit-app-region: no-drag;
+}
+#window-bar .window-tool:hover,
+#window-bar .window-brand:hover,
+#window-bar .window-brand[aria-expanded='true'] {
+  color: var(--text);
+  background: var(--hover);
+}
+.window-tool:disabled {
+  opacity: 0.35;
+}
+#window-bar.sidebar-collapsed .window-brand .brand-wordmark,
+#window-bar.sidebar-collapsed .window-brand > svg {
+  display: none;
+}
+.title-symbol {
+  display: inline-flex;
+  margin-right: 3px;
+}
+.title-symbol svg {
+  width: 19px;
+  height: 19px;
+}
+@container app-header (max-width: 18rem) {
+  .window-actions > [data-testid='phone'] > span {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .custom-window-chrome {
+    --sidebar-width: var(--sidebar-rail-width);
+  }
+  .window-brand-cell {
+    padding: 0 4px;
+  }
+  .window-brand .brand-wordmark,
+  .window-brand > svg {
+    display: none;
+  }
+}

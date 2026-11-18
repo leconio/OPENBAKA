@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.kakabaka.touchproof">
+  <application android:label="OPENBAKA Touch Test" android:debuggable="true"
+    android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+    <activity android:name=".MainActivity" android:exported="true" />
+  </application>
+</manifest>

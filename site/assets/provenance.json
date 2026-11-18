@@ -1,0 +1,26 @@
+[
+  {
+    "file": "site/assets/app-en.webp",
+    "origin": "Actual OPENBAKA 0.4.1 Windows desktop interface captured through CUA from an isolated synthetic profile on 2026-11-09. Demonstration trip-note data; no model request, phone operation, or private user content. Raw capture SHA256 9d4546d5a77401447a9bfe83ab841dc8ddf6ed5721b735b6381438b98898d344",
+    "language": "en",
+    "productVersion": "0.4.1"
+  },
+  {
+    "file": "site/assets/sharing-en.webp",
+    "origin": "Native OPENBAKA data-sharing dialog with a reserved example model endpoint; no real credentials or user data.",
+    "language": "en",
+    "productVersion": "0.4.1"
+  },
+  {
+    "file": "site/assets/app-zh.webp",
+    "origin": "Actual OPENBAKA 0.4.1 Windows desktop interface captured through CUA from an isolated synthetic profile on 2026-11-09. Demonstration trip-note data; no model request, phone operation, or private user content. Raw capture SHA256 1914f25818a5ff87b86b634e2d2833fe314b39afc0df54d5b794c49bcb3e8a73",
+    "language": "zh-CN",
+    "productVersion": "0.4.1"
+  },
+  {
+    "file": "site/assets/sharing-zh.webp",
+    "origin": "Native OPENBAKA data-sharing dialog with a reserved example model endpoint; no real credentials or user data.",
+    "language": "zh-CN",
+    "productVersion": "0.4.1"
+  }
+]

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)" />
+    <title>手机分享 · OPENBAKA</title>
+    <link rel="stylesheet" href="/owner.css" />
+    <script src="/owner-i18n.js"></script>
+    <script defer src="/owner.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a href="/" class="wordmark">OPENBAKA</a>
+        <nav data-i18n-aria-label="owner.nav.label" aria-label="手机分享">
+          <a id="share-tab" href="/" data-i18n="owner.nav.share">分享</a>
+          <a id="settings-tab" href="/settings" data-i18n="owner.nav.settings">设置</a>
+          <button class="language-toggle" type="button" data-lang-toggle></button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="error" class="feedback error" role="alert" hidden></p>
+      <section id="share-page" aria-labelledby="share-title" hidden>
+        <h1 id="share-title" data-i18n="owner.share.title">手机分享</h1>
+        <p class="intro" data-i18n="owner.share.intro">创建带密码的临时链接，访客可在浏览器直连手机。</p>
+        <p id="share-feedback" class="feedback" role="status" hidden></p>
+        <p id="empty" class="feedback" data-i18n="owner.share.empty" hidden>
+          请连接 Android 手机并完成 USB 调试授权。
+        </p>
+        <form id="create">
+          <div class="fields">
+            <label for="device"
+              ><span data-i18n="owner.share.device">手机</span
+              ><select id="device" required></select
+            ></label>
+            <label for="minutes"
+              ><span data-i18n="owner.share.minutes">有效期</span
+              ><select id="minutes">
+                <option value="5" data-i18n="owner.share.minutes5">5 分钟</option>
+                <option value="15" selected data-i18n="owner.share.minutes15">15 分钟</option>
+                <option value="30" data-i18n="owner.share.minutes30">30 分钟</option>
+                <option value="60" data-i18n="owner.share.minutes60">60 分钟</option>
+              </select></label
+            >
+          </div>
+          <fieldset class="permissions">
+            <legend data-i18n="owner.share.permissions">访客权限</legend>
+            <label class="check"
+              ><input id="control" type="checkbox" checked /><span data-i18n="owner.share.allowControl"
+                >允许操作手机</span
+              ></label
+            >
+            <label id="allow-unlock-row" class="check"
+              ><input id="allow-unlock" type="checkbox" aria-describedby="allow-unlock-hint" /><span
+                data-i18n="owner.share.allowUnlock"
+                >允许唤醒和解锁</span
+              ></label
+            >
+            <p id="allow-unlock-hint" class="muted" data-i18n="owner.share.allowUnlockHint">
+              开启后，访客可在分享页输入手机锁屏密码。
+            </p>
+          </fieldset>
+          <button id="start" type="submit" class="primary" data-i18n="owner.share.create" disabled>
+            创建临时链接
+          </button>
+        </form>
+        <section id="sharing" aria-labelledby="share-state" hidden>
+          <div class="share-summary">
+            <h2 id="share-state" tabindex="-1" role="status" aria-atomic="true"></h2>
+            <span id="expiry"></span>
+          </div>
+          <div class="copy-row">
+            <label for="share-url" data-i18n="owner.share.link">临时链接</label>
+            <input id="share-url" type="text" readonly />
+            <button id="copy-link" type="button" data-i18n="owner.share.copy">复制链接</button>
+          </div>
+          <div class="share-footer">
+            <p id="message" class="muted" role="status"></p>
+            <button id="end" type="button" data-i18n="owner.share.end">结束分享</button>
+          </div>
+          <details>
+            <summary data-i18n="owner.share.diagnostics">连接诊断</summary>
+            <pre id="diagnostics"></pre>
+          </details>
+        </section>
+      </section>
+
+      <section id="settings-page" aria-labelledby="settings-title" hidden>
+        <h1 id="settings-title" data-i18n="owner.settings.title">设置</h1>
+        <section class="settings-section" aria-labelledby="unlock-title">
+          <h2 id="unlock-title" data-i18n="owner.settings.unlockTitle">自动解锁</h2>
+          <p class="muted" data-i18n="owner.settings.unlockIntro">
+            访客直连后，主机会尝试解锁。锁屏密码由本机 Windows 加密保存。
+          </p>
+          <form id="unlock-form" autocomplete="off">
+            <div class="fields">
+              <label for="unlock-device"
+                ><span data-i18n="owner.settings.unlockDevice">手机</span
+                ><select id="unlock-device" required></select
+              ></label>
+              <label for="unlock-kind"
+                ><span data-i18n="owner.settings.unlockKind">锁屏方式</span
+                ><select id="unlock-kind">
+                  <option value="pin" data-i18n="owner.settings.pin">数字 PIN</option>
+                  <option value="password" data-i18n="owner.settings.password">字母／数字密码</option>
+                </select></label
+              >
+            </div>
+            <label for="unlock-secret"
+              ><span data-i18n="owner.settings.unlockSecret">手机锁屏密码</span
+              ><input
+                id="unlock-secret"
+                type="password"
+                autocomplete="off"
+                minlength="4"
+                maxlength="16"
+                inputmode="numeric"
+                aria-describedby="unlock-state"
+            /></label>
+            <p
+              id="unlock-state"
+              class="muted"
+              role="status"
+              aria-atomic="true"
+              data-i18n="owner.settings.unlockState"
+            >
+              正在读取手机设置…
+            </p>
+            <div class="actions">
+              <button
+                id="unlock-save"
+                class="primary"
+                type="submit"
+                data-i18n="owner.settings.saveUnlock"
+                disabled
+              >
+                保存并启用
+              </button>
+              <button id="unlock-test" type="button" data-i18n="owner.settings.testUnlock" disabled>
+                测试解锁
+              </button>
+              <button id="unlock-remove" type="button" data-i18n="owner.settings.removeUnlock" disabled>
+                停用并删除
+              </button>
+            </div>
+          </form>
+        </section>
+        <section class="settings-section network" aria-labelledby="network-title">
+          <div class="section-heading">
+            <h2 id="network-title" data-i18n="owner.settings.networkTitle">直连网络</h2>
+            <button id="network-check" type="button" data-i18n="owner.settings.networkCheck">检查设置</button>
+          </div>
+          <p
+            id="network-message"
+            class="muted"
+            role="status"
+            aria-atomic="true"
+            data-i18n="owner.settings.networkHint"
+          >
+            本机防火墙规则可重复使用。检查只读取当前设置。
+          </p>
+          <dl id="network-results" hidden>
+            <div>
+              <dt data-i18n="owner.settings.firewall">专用防火墙规则</dt>
+              <dd id="firewall-state"></dd>
+            </div>
+            <div>
+              <dt data-i18n="owner.settings.ipv4">移动 IPv4 专用路由</dt>
+              <dd id="ipv4-state"></dd>
+            </div>
+          </dl>
+        </section>
+      </section>
+    </main>
+    <footer class="wrap support-links">
+      <a data-site-path="/support/" data-i18n="owner.support"></a>
+      <a data-site-path="/guides/share/" data-i18n="owner.sharingHelp"></a>
+    </footer>
+  </body>
+</html>

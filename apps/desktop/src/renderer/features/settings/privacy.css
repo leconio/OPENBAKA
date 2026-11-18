@@ -1,0 +1,60 @@
+.privacy-services {
+  padding-left: 20px;
+  margin: 20px 0;
+}
+.modal:has(.privacy-services) .modal-header {
+  gap: 12px;
+}
+.modal:has(.privacy-services) .modal-header h2 {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.modal:has(.privacy-services) .modal-header .icon-button,
+.modal:has(.privacy-services) .modal-footer,
+.report-ai .modal-footer {
+  flex-shrink: 0;
+}
+.privacy-services li + li {
+  margin-top: 16px;
+}
+.privacy-services li > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.privacy-details {
+  margin-top: 24px;
+}
+.privacy-details > summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.privacy-policy {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+.privacy-policy h3 {
+  margin: 28px 0 8px;
+  font-size: 1em;
+}
+.privacy-policy p {
+  line-height: 1.7;
+}
+.report-ai label {
+  display: block;
+  margin: 20px 0 8px;
+}
+.report-ai textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 112px;
+  padding: 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+}

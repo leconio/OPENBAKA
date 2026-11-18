@@ -1,0 +1,89 @@
+name: kakabaka-p2p
+x-restricted: &restricted
+  network_mode: host
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: { max-size: '5m', max-file: '2' }
+services:
+  broker:
+    <<: *restricted
+    image: kakabaka/p2p-broker:${KAKA_BUILD_ID:?Set the frozen source snapshot}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    user: '1000:1000'
+    pids_limit: 48
+    mem_limit: 160m
+    cpus: 0.75
+    environment:
+      KAKA_BROKER_ORIGIN: https://${KAKA_PUBLIC_HOST:?Set the public hostname}
+      KAKA_TCP_STUN: ${KAKA_PUBLIC_HOST}:3478
+      KAKA_LOCAL_PROXY: '1'
+      KAKA_DATABASE: /state/rooms.sqlite
+      KAKA_WEB_DIR: /app/web
+      KAKA_SIGNING_KEY_FILE: /run/keys/signing
+      KAKA_HOST_KEY_FILE: /run/keys/host
+    volumes:
+      - ./state:/state
+      - ./keys:/run/keys:ro
+    healthcheck:
+      test:
+        [
+          CMD,
+          node,
+          -e,
+          "require('node:http').get('http://127.0.0.1:18783/p2p/api/health',{headers:{host:process.env.KAKA_BROKER_ORIGIN.slice(8)}},r=>{r.resume();if(r.statusCode!==200)process.exitCode=1})",
+        ]
+      interval: 15s
+      timeout: 4s
+      retries: 4
+  edge:
+    <<: *restricted
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    user: '1000:1000'
+    cap_add: [NET_BIND_SERVICE]
+    pids_limit: 80
+    mem_limit: 160m
+    cpus: 0.5
+    environment:
+      KAKA_PUBLIC_HOST: ${KAKA_PUBLIC_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./tls:/data
+      - ./edge-config:/config
+    depends_on:
+      broker:
+        condition: service_healthy
+  stun:
+    <<: *restricted
+    image: coturn/coturn:4.19.0@sha256:0a3c026baaab092c79c9005823a72747bd09bf211071d537bb0865d95eae4638
+    user: '65534:65534'
+    cap_add: [NET_BIND_SERVICE]
+    entrypoint: [turnserver]
+    pids_limit: 48
+    mem_limit: 96m
+    cpus: 0.5
+    tmpfs: ['/tmp:size=8m,mode=1777']
+    command:
+      - -n
+      - --stun-only
+      - --no-auth
+      - --no-tls
+      - --no-tcp-relay
+      - --no-multicast-peers
+      - --relay-threads=1
+      - --listening-port=3478
+      - --listening-ip=${KAKA_STUN_IPV4:?Set the server IPv4 address}
+      - --listening-ip=${KAKA_STUN_IPV6:?Set the server IPv6 address}
+      - --realm=${KAKA_PUBLIC_HOST}
+      - --pidfile=/tmp/turnserver.pid
+      - --log-file=stdout
+    healthcheck:
+      test: [CMD-SHELL, 'test -s /tmp/turnserver.pid && kill -0 "$$(cat /tmp/turnserver.pid)"']
+      interval: 10s
+      timeout: 3s
+      retries: 3

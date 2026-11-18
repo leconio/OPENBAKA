@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.Kakabaka" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="colorPrimary">#EEEEEE</item>
+        <item name="colorOnPrimary">#202020</item>
+        <item name="colorSurface">#212121</item>
+        <item name="colorOnSurface">#EEEEEE</item>
+        <item name="colorOnSurfaceVariant">#B4B4B4</item>
+        <item name="android:windowBackground">#212121</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

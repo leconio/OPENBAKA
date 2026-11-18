@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.3'
+          cache-dependency-path: |
+            packages/network-host/go.sum
+            packages/p2p-host/go.sum
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            apps/android/**/*.gradle.kts
+            apps/android/gradle/libs.versions.toml
+            apps/android/gradle/wrapper/gradle-wrapper.properties
+      - run: npm ci --no-audit
+      - run: npm run format:check
+      - name: Verify and build phone networking
+        shell: bash
+        run: |
+          (cd packages/network-host && go test ./...)
+          (cd packages/p2p-host && go test ./...)
+          (cd apps/android && bash gradlew :app:assembleDebug :network-probe:assembleDebug :app:testDebugUnitTest :app:lintDebug --no-daemon)
+          npm run build:network
+          npm run build:p2p
+          node --input-type=module -e "import {copyFile,mkdir} from 'node:fs/promises'; const out='.cache/runtime/'+process.platform+'-'+process.arch+'/network'; await mkdir(out,{recursive:true}); await copyFile('apps/android/app/build/outputs/apk/debug/app-debug.apk',out+'/kakabaka-android.apk');"
+      - name: Download and verify pinned native phone tools
+        run: npm run runtime:download
+      - name: Verify native long-term memory without model downloads
+        run: npm run verify:memory
+      - run: npm run package:verified -- --ci
+      - name: Verify Windows install, shortcut repair and uninstall
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem artifacts/releases -Recurse -File -Filter 'OPENBAKA Setup *.exe' | Select-Object -First 1
+          & ./scripts/release/verify-windows-install.ps1 -Installer $installer.FullName |
+            Set-Content -LiteralPath (Join-Path $installer.DirectoryName 'windows-install.json')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-evidence-${{ runner.os }}
+          path: |
+            artifacts/releases/*/*/release-receipt.json
+            artifacts/releases/*/*/windows-install.json
+            artifacts/releases/*/*/evidence/product-ui.json
+            artifacts/releases/*/*/evidence/*.png

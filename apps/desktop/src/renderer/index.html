@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: kaka-image:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>OPENBAKA</title>
+    <link rel="preload" href="../resources/monogram.png" as="image" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./features/library/styles.css" />
+    <link rel="stylesheet" href="./features/activity/styles.css" />
+    <link rel="stylesheet" href="./features/window-chrome/styles.css" />
+    <link rel="stylesheet" href="./features/phone/styles.css" />
+    <link rel="stylesheet" href="./features/devices/styles.css" />
+    <link rel="stylesheet" href="./features/connection/styles.css" />
+    <link rel="stylesheet" href="./features/models/styles.css" />
+    <link rel="stylesheet" href="./features/models/decision.css" />
+    <link rel="stylesheet" href="./features/skills/styles.css" />
+    <link rel="stylesheet" href="./features/channels/styles.css" />
+    <link rel="stylesheet" href="./features/schedules/styles.css" />
+    <link rel="stylesheet" href="./features/onboarding/styles.css" />
+    <link rel="stylesheet" href="./features/settings/styles.css" />
+    <link rel="stylesheet" href="./features/settings/privacy.css" />
+  </head>
+  <body>
+    <header id="window-bar" hidden></header>
+    <div id="app">
+      <div class="boot boot-splash" role="status">
+        <span class="boot-mark" aria-hidden="true"></span>
+        <span class="boot-status visually-hidden">正在启动 OPENBAKA…</span>
+      </div>
+    </div>
+    <div id="react-overlays"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

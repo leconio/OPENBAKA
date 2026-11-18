@@ -1,0 +1,298 @@
+.channel-page {
+  container: channel / inline-size;
+}
+.channel-page .page-head {
+  margin-bottom: 18px;
+}
+.channel-page .page-head h1 {
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+.channel-page .wx-symbol {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.channel-page .wx-symbol svg {
+  width: 22px;
+  height: 22px;
+}
+.channel-page .channel-row {
+  width: 100%;
+  margin: 0;
+  padding: 14px 12px;
+  gap: 12px;
+}
+.channel-page .channel-row strong {
+  font-weight: 500;
+}
+.channel-group + .channel-group {
+  margin-top: 20px;
+}
+.channel-group > h2 {
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.channel-page .channel-list .channel-row {
+  padding: 10px 0;
+  min-height: 52px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  gap: 14px;
+}
+.channel-list .wx-symbol {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+}
+.channel-list .row-main strong {
+  font-size: 0.9375rem;
+}
+.channel-row .channel-status {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  white-space: normal;
+  text-align: right;
+  max-width: 45%;
+}
+.channel-status.is-connected::before {
+  background: var(--success);
+}
+.channel-account .connection-heading {
+  align-items: flex-start;
+  margin: 0;
+  gap: 12px;
+}
+.connection-heading .actions {
+  margin-top: 14px;
+}
+.channel-page :is(.actions, .section-head) {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.channel-page :is(.actions, .channel-peer, .section-head) > button,
+:is(.channel-account-actions, .channel-config-actions) > button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: start;
+}
+.channel-account h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.channel-account > .notice {
+  overflow-wrap: anywhere;
+}
+.channel-preferences {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 24px;
+}
+.channel-preferences .setting-row {
+  min-height: 56px;
+  padding: 12px 16px;
+  gap: 20px;
+}
+.channel-preferences .setting-row:last-child {
+  border-bottom: 0;
+}
+.channel-preferences .setting-row label {
+  font-weight: 400;
+}
+:is(.channel-account-actions, .channel-config-actions) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+:is(.channel-account-actions, .channel-config-actions) > .danger {
+  margin-inline-start: auto;
+  border-color: transparent;
+}
+.channel-section,
+.channel-config {
+  margin-top: 28px;
+}
+.channel-section h2,
+.channel-config > summary {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.channel-section h2 {
+  margin-bottom: 8px;
+}
+.channel-section > p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.channel-config {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding-inline: 16px;
+}
+.channel-config[open] {
+  padding-bottom: 16px;
+}
+.channel-config > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  gap: 12px;
+  border-radius: 11px;
+  padding-inline: 16px;
+  margin-inline: -16px;
+}
+.channel-config > summary:hover {
+  background: var(--surface);
+}
+.channel-config > summary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.channel-config[open] > summary {
+  border-radius: 11px 11px 0 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.channel-config > p {
+  margin-bottom: 12px;
+}
+.channel-config form,
+.channel-callback {
+  max-width: 42rem;
+}
+.channel-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 16px 0;
+}
+.channel-fields .field {
+  min-width: 0;
+  margin: 0;
+}
+.channel-page .field > label {
+  font-weight: 400;
+}
+.channel-fields input {
+  width: 100%;
+}
+.channel-page [data-detail='wechat-remote'] > :is(p, .field, .channel-config-actions) {
+  max-width: 40rem;
+}
+.channel-config form > .muted,
+.channel-peer p,
+.channel-qr p {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.channel-config form > .actions {
+  margin-top: 16px;
+}
+.channel-peer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.channel-peer .row-main {
+  flex: 1 1 min(18rem, 100%);
+}
+.channel-peer strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.channel-peer p {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.channel-permissions .channel-peer:last-child {
+  border-bottom: 0;
+}
+.channel-peer button {
+  flex-shrink: 0;
+}
+.channel-qr {
+  margin-top: 8px;
+  text-align: center;
+}
+.channel-qr img.qr {
+  display: block;
+  margin: 12px auto 0;
+  background: #fff;
+  max-width: 100%;
+}
+.channel-qr p {
+  margin: 0;
+  color: var(--muted);
+}
+.channel-error[hidden] {
+  display: none;
+}
+.channel-callback {
+  margin-top: 24px;
+}
+.channel-callback label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+.channel-callback input {
+  width: 100%;
+}
+.channel-row .pill {
+  flex-shrink: 0;
+}
+.channel-row .row-main {
+  min-width: 0;
+}
+.task-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.task-attachments .attachment-chip {
+  max-width: 100%;
+}
+.task-attachments .attachment-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.attachment-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: auto;
+  object-fit: contain;
+}
+.attachment-text {
+  max-height: 60vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@container channel (max-width: 40rem) {
+  .channel-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .channel-row {
+    gap: 12px;
+  }
+}

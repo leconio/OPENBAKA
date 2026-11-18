@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">OPENBAKA</string>
+    <string name="network_title">Phone network sharing</string>
+    <string name="network_intro">Use your computer’s internet connection over USB or wireless debugging.</string>
+    <string name="network_setup">Connect this phone by USB or wireless debugging, then enable Phone network sharing in OPENBAKA on your computer.</string>
+    <string name="network_idle">Not connected</string>
+    <string name="network_connecting">Connecting to computer…</string>
+    <string name="network_connected">Network sharing is connected</string>
+    <string name="network_waiting">Computer disconnected. Reconnecting…</string>
+    <string name="network_failed">Connection failed. Check the phone connection and reconnect from your computer.</string>
+    <string name="network_permission">VPN access was not granted. Connect again to review the request.</string>
+    <string name="network_connect">Connect</string>
+    <string name="network_stop">Stop sharing</string>
+    <string name="network_privacy">Traffic passes through your computer. This uses Android’s VPN connection and replaces another VPN in this profile.</string>
+    <string name="network_direct">Computer network</string>
+    <string name="network_proxy">App proxy</string>
+    <string name="network_route">Internet connection: %1$s</string>
+    <string name="network_udp_direct">UDP: forwarded through your computer. Actual reachability depends on its network.</string>
+    <string name="network_udp_http">UDP: unavailable through an HTTP proxy. DNS uses HTTPS; voice calls, games and QUIC may not work.</string>
+    <string name="network_udp_socks">UDP: requires UDP support from the SOCKS5 server. Check the desktop for the observed status.</string>
+    <string name="network_notification">Network sharing</string>
+    <string name="network_channel">Phone network sharing</string>
+</resources>

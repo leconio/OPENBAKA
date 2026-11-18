@@ -1,0 +1,195 @@
+.skill-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.skill-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 6px 8px;
+  margin-left: -8px;
+  white-space: normal;
+}
+.skill-main strong {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.skill-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.skill-main .skill-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.skill-main small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.skill-symbol {
+  display: flex;
+  flex: 0 0 24px;
+  color: var(--muted);
+}
+.skill-symbol svg {
+  width: 22px;
+  height: 22px;
+}
+.skill-actions {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+.skill-actions .check-line {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.skill-editor .field {
+  margin-bottom: 16px;
+}
+.skillEditor label,
+.skillEditor .modal-header h2 {
+  font-weight: 400;
+}
+.skill-editor .skill-source {
+  min-height: 220px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.875rem;
+}
+.skill-editor textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.skill-detail-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 20px 0;
+}
+.skill-detail-tools select {
+  min-width: 0;
+  max-width: 100%;
+}
+.skill-document {
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.skill-document pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+}
+.skill-document h3 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+.skill-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skill-choice {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 14px 12px;
+  text-align: left;
+  justify-content: space-between;
+  white-space: normal;
+}
+.skill-choice.selected {
+  background: var(--surface);
+}
+.skill-choice > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.skill-choice strong {
+  font-weight: 500;
+}
+.skill-choice small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+.skill-choice svg {
+  flex-shrink: 0;
+}
+.skill-chip .attachment-chip {
+  min-width: 0;
+  max-width: calc(100% - 42px);
+}
+.skill-chip .attachment-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.skill-used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+  .skill-row {
+    flex-wrap: wrap;
+  }
+  .skill-main {
+    flex-basis: 100%;
+  }
+  .skill-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+.skill-used span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.skill-used svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.skillDetail .modal-header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,134 @@
+.modal.model {
+  width: min(820px, 100%);
+}
+#model-config {
+  container: model-editor / inline-size;
+}
+#model-config .field {
+  margin: 8px 0;
+  gap: 6px;
+}
+#model-config input[type='checkbox'] {
+  width: 17px;
+  flex: 0 0 17px;
+}
+.model-field-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 7px;
+}
+.model-field-heading h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0;
+}
+.model-field-heading select {
+  width: auto;
+  max-width: 100%;
+  font-size: 0.8125rem;
+  min-height: 30px;
+  padding-block: 3px;
+  padding-inline-start: 8px;
+}
+#model-config .inline > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+#model-config .field small,
+#model-capability-note {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+#model-config #model-discovery-status:empty {
+  display: none;
+}
+.model-headers {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 4px;
+}
+.model-header-row {
+  display: grid;
+  grid-template-columns: 18px minmax(120px, 1fr) minmax(180px, 1.5fr) 38px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.model-header-row > input {
+  width: 100%;
+}
+.model-header-row > input[type='checkbox'] {
+  width: 17px;
+}
+.model-private,
+.model-check-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 9px 0 14px;
+}
+.model-selection {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.model-capabilities {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.model-limits {
+  font-size: 0.8125rem;
+  margin: 12px 0;
+}
+.model-limits summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+}
+.model-limits summary svg {
+  width: 14px;
+  height: 14px;
+}
+.model-limits[open] summary svg {
+  transform: rotate(90deg);
+}
+.model-limits .form-grid {
+  margin-top: 10px;
+}
+.model-selection > .check-line {
+  margin-top: 12px;
+}
+.model-check-note {
+  margin-bottom: 0;
+}
+@container model-editor (max-width: 36rem) {
+  #model-config > .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .model-header-row {
+    grid-template-columns: 18px minmax(0, 1fr) 38px;
+  }
+  .model-header-row > [data-header-value] {
+    grid-column: 2;
+  }
+  .model-header-row > .icon-btn {
+    grid-row: 1 / 3;
+    grid-column: 3;
+  }
+  .model-capabilities {
+    gap: 12px;
+  }
+}

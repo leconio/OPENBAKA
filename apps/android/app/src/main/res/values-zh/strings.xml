@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">OPENBAKA</string>
+    <string name="network_title">手机网络共享</string>
+    <string name="network_intro">通过 USB 或无线调试使用电脑的网络。</string>
+    <string name="network_setup">用 USB 或无线调试连接手机，在电脑上的 OPENBAKA 中开启手机网络共享。</string>
+    <string name="network_idle">尚未连接</string>
+    <string name="network_connecting">正在连接电脑…</string>
+    <string name="network_connected">网络共享已连接</string>
+    <string name="network_waiting">电脑连接已断开，正在重连…</string>
+    <string name="network_failed">连接失败，请检查手机连接并从电脑重试。</string>
+    <string name="network_permission">尚未允许 VPN 连接，请重新连接并确认系统提示。</string>
+    <string name="network_connect">连接</string>
+    <string name="network_stop">停止共享</string>
+    <string name="network_privacy">网络流量会经过电脑。此功能使用 Android VPN 连接，会替换此用户中正在运行的其他 VPN。</string>
+    <string name="network_direct">电脑网络</string>
+    <string name="network_proxy">App 代理</string>
+    <string name="network_route">上网出口：%1$s</string>
+    <string name="network_udp_direct">UDP：通过电脑转发，实际可达性取决于电脑网络。</string>
+    <string name="network_udp_http">UDP：HTTP 代理不支持通用 UDP。DNS 经 HTTPS 转发；语音、游戏和 QUIC 可能无法使用。</string>
+    <string name="network_udp_socks">UDP：需要 SOCKS5 上游支持，请在电脑端查看实际转发状态。</string>
+    <string name="network_notification">网络共享</string>
+    <string name="network_channel">手机网络共享</string>
+</resources>

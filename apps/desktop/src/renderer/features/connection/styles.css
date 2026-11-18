@@ -1,0 +1,313 @@
+.modal.connectionGuide {
+  width: min(640px, 100%);
+  height: min(524px, calc(100vh - 64px));
+}
+.connectionGuide .modal-body {
+  container: connection-guide / inline-size;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 18px;
+}
+.connectionGuide .modal-footer {
+  flex-shrink: 0;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 12px 24px 16px;
+}
+#connection-primary {
+  margin-left: auto;
+}
+.connectionGuide .modal-footer:has([data-testid='connect:address']) {
+  justify-content: flex-end;
+}
+[data-testid='connect:address'] + #connection-primary {
+  margin-left: 0;
+}
+#connection-secondary[data-testid='connect:address'] {
+  border-color: var(--control-line);
+}
+.connect-choices {
+  display: flex;
+  gap: 8px;
+}
+.connect-choices > label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--control-line);
+  border-radius: 9px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.connect-choices > label:has(input:checked) {
+  border-color: var(--text);
+  background: var(--surface);
+}
+.connect-choices > label:has(input:disabled) {
+  cursor: default;
+}
+.connect-choices input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  padding: 0;
+  accent-color: var(--primary);
+}
+.connect-choices strong,
+.connect-choices small {
+  display: block;
+}
+.connect-choices strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.connect-choices small,
+.connect-copy p,
+.connect-lock-note,
+.connect-phone-result p {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+.connect-choices small {
+  margin-top: 3px;
+}
+.connect-status {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 14px 0 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+#connection-methods[hidden] + .connect-status {
+  margin-top: 0;
+}
+.connect-status .status-dot {
+  flex: 0 0 auto;
+  align-self: center;
+}
+.connect-status p,
+.connect-phone-result p,
+.connect-copy p,
+.connect-steps p {
+  margin: 0;
+}
+.connect-guide-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+#connection-guide h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.connect-guide-heading select {
+  width: auto;
+  max-width: 100%;
+}
+.connect-steps {
+  list-style: decimal;
+  padding-left: 22px;
+  margin: 0;
+}
+.connect-steps li {
+  padding-left: 4px;
+}
+.connect-steps li + li {
+  margin-top: 9px;
+}
+.connect-steps li::marker {
+  font-weight: 600;
+  color: var(--muted);
+}
+.connect-steps strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.connect-steps p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.connect-copy h3 + p {
+  margin-top: 4px;
+}
+.connect-extra {
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.connect-extra p {
+  line-height: 1.55;
+  margin: 4px 0 0;
+}
+.connect-lock > summary,
+.connect-extra > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.connect-lock > summary svg,
+.connect-extra > summary svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.connect-device-choices {
+  display: grid;
+  justify-items: start;
+  max-height: 128px;
+  overflow: auto;
+}
+.connect-scan {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.connect-scan .connect-steps {
+  padding-top: 6px;
+}
+.connect-qr {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+#connection-wireless .qr {
+  display: block;
+  width: 164px;
+  max-width: 100%;
+  height: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.connect-qr-links {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.connect-qr-links .connect-extra {
+  margin-top: 0;
+}
+#connection-qr-alternative {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+#connection-qr-result {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+#connection-form > div > p {
+  font-size: 0.875rem;
+  margin: 0 0 12px;
+}
+#connection-form .field {
+  margin: 0 0 10px;
+}
+.connect-manual-ports,
+.connect-password-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.connect-error {
+  color: var(--danger);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
+.connect-error:empty {
+  display: none;
+}
+.connectionGuide input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.connect-phone-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  overflow-wrap: anywhere;
+}
+.connect-phone-result > svg {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+.connect-lock {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 6px;
+}
+.connect-lock > h3 {
+  font-size: 0.875rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+.connect-lock-note {
+  margin: 0 0 8px;
+}
+.connect-password-row {
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: end;
+  margin-top: 12px;
+}
+.connect-password-row .field {
+  margin: 0;
+}
+.connect-password-row input {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+}
+.connect-private,
+.connect-lock-status {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  margin: 8px 0 0;
+}
+.connect-lock-status[data-error='true'] {
+  color: var(--danger);
+}
+.connect-lock-status:empty {
+  display: none;
+}
+@container connection-guide (max-width: 28rem) {
+  .connect-scan {
+    grid-template-columns: 138px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .connect-password-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .connect-password-row > button {
+    justify-self: start;
+  }
+}

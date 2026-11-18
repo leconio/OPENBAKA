@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-11-04T17:45:49.023Z",
+  "generator": "OpenAI built-in image_gen",
+  "use": "Production OPENBAKA app icon and wordmark",
+  "palette": "Black and white",
+  "assets": [
+    {
+      "name": "icon",
+      "source": "source/icon.png",
+      "prompt": "Use case: logo-brand. Create one final production app icon for OPENBAKA, a desktop assistant that operates Android phones. Square asset. A pure black rounded-square tile with a bold, original white capital K monogram centered inside it. The K is a single highly legible silhouette, with a confident broad vertical stem and two joined diagonal arms, soft squared outer corners and precisely cut negative space at the junction. It should feel compact, playful and capable, like custom cut-paper geometric lettering, and remain instantly clear at 16 and 32 pixels. The mark occupies about two thirds of the tile; balanced optical padding. Use ONLY solid black and solid white, with edge antialiasing. Outside the rounded tile is genuinely transparent alpha. Flat front-facing graphic, crisp clean silhouette. No phone illustration, no robot, no sparkle, no extra letters or words, no caption, no shadows, no gradients, no texture, no mockup or presentation board. One icon only.",
+      "transparent_background": true,
+      "sha256": "fa033ebd4977ebc56da784093fa101ec4a6565e8bb51bf9317b09d0bc7aee26d",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "wordmark",
+      "source": "source/wordmark.png",
+      "prompt": "Use case: logo-brand. Create a final production custom artistic wordmark for a desktop phone assistant. Exact text, verbatim: OPENBAKA. Eight uppercase letters, in this exact order: K A K A B A K A. One single horizontal line, no additional text or symbol. Draw bespoke heavy geometric lettering with soft squared corners, compact proportions, confident flat terminals, sharply cut diagonal joins, generous recognizable counters in every A and B. The repeated KA forms have a pleasing consistent rhythm; the B anchors the second half. It must look like a carefully drawn original logo, not ordinary typed system font, and stay easy to read at about 150 px wide in an app sidebar. Match a bold cut-paper geometric K monogram: solid, friendly, precise. Pure BLACK lettering on genuinely transparent alpha, no white background rectangle. Wide horizontal canvas, tightly framed around the whole word with small even transparent padding; all eight letters complete and unobstructed. No logo tile, no phone, no extra shapes, no decorative strokes above/below, no slogan, no shadows, gradients, gray fills, texture, 3D, mockup, or presentation sheet.",
+      "transparent_background": true,
+      "sha256": "a022a3a780ec5bcca1040d57ad940f0fbbbf6a9045f19b87b486cd6403734630",
+      "width": 2172,
+      "height": 724
+    }
+  ],
+  "buildTransforms": {
+    "iconSizes": [16, 24, 32, 48, 64, 128, 256],
+    "macAppIcon": "K silhouette from the approved icon, flat graphite tile, 100px inset on a 1024px transparent canvas",
+    "macStatusIcon": "The same K silhouette as a transparent 16px template and 32px Retina representation",
+    "startupMotion": "Light and dark GIFs in startup/ rendered from the same K mask with Sharp. A 36-frame, 2.16-second loop varies scale and ink opacity on the desktop theme colors.",
+    "wordmark": "Optical crop around alpha >=16 with 8px padding; no letterform changes",
+    "darkTheme": "CSS inversion of transparent wordmark"
+  }
+}

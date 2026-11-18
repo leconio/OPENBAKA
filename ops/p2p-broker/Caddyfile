@@ -1,0 +1,10 @@
+{
+	admin off
+}
+
+{$KAKA_PUBLIC_HOST} {
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy 127.0.0.1:18783 {
+		header_up X-Kaka-Client-IP {http.request.remote.host}
+	}
+}

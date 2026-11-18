@@ -1,0 +1,9 @@
+{
+  "name": "@kakabaka/p2p-broker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ws": "8.22.1"
+  }
+}

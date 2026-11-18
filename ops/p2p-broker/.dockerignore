@@ -1,0 +1,10 @@
+*
+!app/
+!app/*.mjs
+!app/package.json
+!app/package-lock.json
+!web/
+!web/*.js
+!web/*.css
+!web/index.html
+!web/release.json

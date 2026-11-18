@@ -1,0 +1,53 @@
+{
+  "storeId": "000000000000",
+  "category": "Productivity",
+  "price": "Free",
+  "markets": "All available markets, including China",
+  "supportEmail": "support@example.com",
+  "websiteUrl": "https://example.com/",
+  "privacyPolicyUrl": "https://example.com/privacy/",
+  "privacyPolicyMode": "url",
+  "aiDisclosure": true,
+  "locales": {
+    "zh-CN": {
+      "shortDescription": "使用自选 AI 模型操作 Android 手机、处理本地工作目录任务。",
+      "description": "OPENBAKA 是桌面生成式 AI 助手，需要自行配置兼容的模型服务。连接开启 USB 或无线 ADB 调试的 Android 设备后，可以用自然语言操作手机。也可以在没有手机的情况下处理本地文件。\n\n可以在工作目录保存和运行 Node 脚本。脚本以当前 Windows 用户身份运行，可访问该用户有权访问的文件、联网并启动本机程序。可以定时运行手机任务或已保存的脚本，也可以随时停止当前任务。定时运行需要电脑保持唤醒且应用在运行。\n\n桌面应用免费，模型供应商可能另行收费。远程模型地址须使用 HTTPS，本机模型可使用回环 HTTP。手机及模型功能的可用性取决于设备、供应商、账号和地区。\n\n商店版在向模型分享消息、相关历史、附件或任务所需的手机画面及界面文字前征求授权，可在设置中撤回。可以查看执行过程、接管手机，也可以在设置中举报 AI 内容。首版不含 WhatsApp 接入。",
+      "features": [
+        "自选模型服务与本机受保护的凭据存储",
+        "Android 手机任务、任务停止与人工接管",
+        "本地文件处理与以当前 Windows 用户身份执行 Node 脚本",
+        "定时任务与执行记录",
+        "模型数据分享授权、撤回和 AI 内容举报入口"
+      ],
+      "keywords": ["Android", "AI", "手机助手", "自动任务", "工作目录"]
+    },
+    "en-US": {
+      "shortDescription": "Use your chosen AI model for Android phone operations and local workspace tasks.",
+      "description": "OPENBAKA is a desktop assistant that uses live generative AI and requires a compatible model service you configure. Connect an Android device with USB or wireless ADB debugging to operate it in natural language. You can also work with local files without a phone.\n\nSave and run Node scripts from the workspace. Scripts run as the current Windows user and can access files available to that user, use the network, and launch local programs. You can schedule phone tasks or saved scripts and stop the current task. Scheduled work requires the computer to stay awake and the app to remain open.\n\nThe desktop app is free. Model providers may charge separately. Remote model endpoints require HTTPS. Local models can use loopback HTTP. Availability depends on the device, provider, account, and region.\n\nThe Store edition asks before sharing messages, relevant history, task attachments, or phone screenshots and interface text needed by a model. Revoke access or report AI content in Settings. You can review task progress and take manual control of the phone. WhatsApp access is unavailable in the first Store release.",
+      "features": [
+        "Choose your model service and protect saved credentials locally",
+        "Android phone tasks with stop and manual takeover",
+        "Local file tasks and Node scripts that run as the current Windows user",
+        "Schedules and task history",
+        "Model data sharing authorization, revocation and AI content reports"
+      ],
+      "keywords": ["Android", "AI", "phone assistant", "scheduled tasks", "workspace"]
+    }
+  },
+  "reviewerNotes": {
+    "purpose": "Generative AI phone and local workspace assistant. Uses user-configured model services; no built-in developer model account or hosted AI backend.",
+    "account": "No OPENBAKA account is required. A compatible model service must be configured. Connected chat channels use the user's own credentials and are optional.",
+    "basicSteps": [
+      "Launch OPENBAKA and open Settings > Models.",
+      "Configure a compatible model endpoint and model, then use its connection check. Connection checks use synthetic test data.",
+      "Send a simple local chat request. Review and accept the explicit model data sharing dialog, or cancel it to keep the draft without sending.",
+      "For phone operations, connect your own Android test phone with ADB debugging. The bundled tools handle phone discovery.",
+      "Use Settings > Data controls to read the privacy policy, revoke all model sharing access, or open the AI content report form.",
+      "The report form opens a local email draft to support@example.com. The user reviews and sends it; history, images and logs are not attached automatically."
+    ],
+    "runFullTrustJustification": "OPENBAKA is a packaged classic desktop app that runs at medium integrity as the current Windows user. It starts bundled ADB, scrcpy and phone-network helpers, serves authenticated loopback IPC, and reads and writes local files for user-directed tasks. It runs saved workspace Node scripts and scheduled scripts with the current user's ordinary Windows permissions. A script can access user-accessible files, use the network, and launch local programs. The core app does not install a Windows driver or service, request administrator elevation, or modify system proxy or routing settings. Android debugging access is authorized on the device.",
+    "dynamicCode": "Workspace Node scripting is a disclosed app feature. Saving a script does not execute it. Tasks can run scripts in the bundled Node runtime and can save an entry script for a scheduled task with a pinned SHA-256. Scripts run under the current Windows account. They may access files allowed to that account, use the network, and launch installed programs. The app passes a restricted environment to the script process and supports cancellation and optional timeouts.",
+    "aiSafety": "AI processing is disclosed in the listing and UI. Exact configured destinations and models require user data sharing authorization. Changing them requires fresh authorization. Settings > Data controls offers revocation and an inappropriate-content email report form.",
+    "pending": ["Microsoft certification and runFullTrust review"]
+  }
+}
