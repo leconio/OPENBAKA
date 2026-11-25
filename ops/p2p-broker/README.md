@@ -10,11 +10,11 @@ Components:
 
 ## Requirements
 
-- A Linux host with a public IPv4 address and a domain you control.
+- A Linux host reachable over a public IPv4 address and a domain you control. Allow the listening ports in the cloud firewall as well as on Linux.
 - Docker Engine with Compose v2.
-- DNS-only `A` and `AAAA` records for `mirror.example.com`. Replace the example host with your own.
+- DNS-only `A` records for your signaling hostname. Add an `AAAA` record when the server has reachable IPv6.
 - Inbound TCP 80, TCP 443, TCP 3478 and UDP 3478.
-- Do not put a CDN or HTTP proxy in front of this host. Cloudflare's proxy, for example, breaks WSS/STUN and hides the viewer address used for link binding.
+- Caddy uses the address of the client connection for room binding. With this Compose setup, point DNS directly at the server and allow TCP/UDP 3478 to reach coturn.
 
 ## Build the deployment context
 
@@ -32,22 +32,28 @@ node scripts/p2p/assemble-broker.mjs
 {"sourceSnapshotId":"<build-id>","target":".../artifacts/p2p-broker/<build-id>"}
 ```
 
-Copy the contents of that directory to the server, for example `/opt/kakabaka-p2p`. It contains the built `app/`, `web/`, `Dockerfile`, `compose.yaml`, `Caddyfile`, `nftables.conf` and the firewall unit.
+Copy the **contents** of the printed `target` directory into `~/openbaka-p2p-context/` on the server. It contains the built `app/`, `web/`, `Dockerfile`, `compose.yaml`, `Caddyfile`, `nftables.conf`, and the firewall unit. Keep the complete `sourceSnapshotId` for the server's `.env`.
 
 ## First install
 
+Run these commands on the Linux server after uploading the deployment context. The paths below match the bundled firewall unit.
+
 ```sh
 sudo mkdir -p /opt/kakabaka-p2p
-sudo rsync -a artifacts/p2p-broker/<build-id>/ /opt/kakabaka-p2p/
+sudo rsync -a "$HOME/openbaka-p2p-context/" /opt/kakabaka-p2p/
 cd /opt/kakabaka-p2p
-sudo mkdir -p state tls edge-config keys
-sudo chown -R 1000:1000 state tls edge-config keys
+sudo install -d -m 0750 -o 1000 -g 1000 state tls edge-config keys
 
-# Two independent random secrets, at least 32 characters.
-openssl rand -hex 32 | sudo tee keys/signing >/dev/null
-openssl rand -hex 32 | sudo tee keys/host >/dev/null
-sudo chown 1000:1000 keys/signing keys/host
-sudo chmod 600 keys/signing keys/host
+# Initialize two independent keys and preserve existing files.
+sudo sh -eu -c '
+  umask 077
+  set -C
+  for key in signing host; do
+    if [ ! -e "keys/$key" ]; then openssl rand -hex 32 > "keys/$key"; fi
+  done
+  chown 1000:1000 keys/signing keys/host
+  chmod 0600 keys/signing keys/host
+'
 ```
 
 `keys/signing` signs room tickets and viewer-IP digests. `keys/host` enables authenticated rooms and operator diagnostics. Ordinary desktop links use the rate-limited temporary-room API and do not need the host key.
@@ -61,7 +67,7 @@ KAKA_STUN_IPV4=203.0.113.10
 KAKA_STUN_IPV6=2001:db8::10
 ```
 
-`KAKA_PUBLIC_HOST` must match the DNS name and Caddy's certificate. `KAKA_STUN_IPV4` and `KAKA_STUN_IPV6` are the addresses coturn binds. If the server has no public IPv6 address, edit `compose.yaml`, remove the `--listening-ip=${KAKA_STUN_IPV6...}` argument and the `KAKA_STUN_IPV6` variable, and open only IPv4 STUN.
+`KAKA_PUBLIC_HOST` is the bare DNS name used for Caddy's certificate. Set `KAKA_STUN_IPV4` and `KAKA_STUN_IPV6` to the local addresses coturn can bind. Use `ip -brief address` to check them. A cloud VM may have a private address on its network interface and a separate public IP in DNS. On an IPv4-only host, remove the IPv6 `--listening-ip` line from `compose.yaml` and omit `KAKA_STUN_IPV6` from `.env`.
 
 Open the host firewall. For example, with `ufw`:
 
@@ -106,7 +112,16 @@ A healthy response includes:
 }
 ```
 
-Also check WSS from outside the host and STUN over UDP and TCP 3478. The settings page reports these results after you save the address.
+Check that `broker` and `stun` are healthy in `docker compose ps`, that Caddy is running, and that the public HTTPS response reports the same `build` as the deployment context. The desktop connection check reads the HTTPS health endpoint. Verify WSS and direct media by opening a real view link from another network. Check port 3478 separately over TCP and UDP.
+
+| Symptom | What to check |
+| --- | --- |
+| HTTPS fails or Caddy restarts | Verify DNS for `KAKA_PUBLIC_HOST`, inbound TCP 80/443, and the Caddy logs |
+| The broker cannot open the database or key files | Inspect owners and permissions of `state/` and `keys/` for container UID 1000 |
+| coturn fails to start | Confirm the configured addresses exist on the host and nothing else listens on 3478 |
+| Health succeeds and the viewer stays on the connection screen | Check the WSS connection and STUN on both transports. Test with an independent viewer network and inspect the desktop's direct-path status |
+
+Use `docker compose logs --tail 80 broker edge stun` for local diagnostics. Remove credentials, private links, and personal data before sharing logs.
 
 ## Connect the desktop app
 
@@ -122,11 +137,16 @@ For unattended installs, create `<data-folder>/p2p/host-config.json` or point `K
 }
 ```
 
-Optional transport fields: `tcpFallbacks` (array), `tcpBindPort` (integer), `httpKeepalive` (`host:port`) and `scrcpyServerPath` (absolute path). A configuration with `broker` and no `apiKey` uses temporary rooms. An `apiKey` switches to authenticated rooms and requires the same value as `keys/host`; do not combine `apiKey` with temporary rooms.
+Optional transport fields include `tcpFallbacks` (array), `tcpBindPort` (integer), `httpKeepalive` (`host:port`), and `scrcpyServerPath` (absolute path). A configuration with `broker` alone uses temporary rooms. To select authenticated rooms, add `apiKey` with the value in `keys/host` to the same private configuration file. Saving a STUN change for the same broker preserves its key. Treat the host key as a credential and keep it out of screenshots and version control.
 
 ## Upgrade and rollback
 
-Deploy the new build context, keep `state`, `tls`, `edge-config` and `keys`, update `KAKA_BUILD_ID` in `.env`, then run `docker compose up -d --build`. Keep `state` during a normal rollback so room binding and expiry stay consistent. Verify `/p2p/api/health` reports the expected build.
+1. Keep the previous build context and its `sourceSnapshotId` for rollback.
+2. Copy in the new context and retain `.env`, `state/`, `tls/`, `edge-config/`, and `keys/`. Reapply local Compose adjustments such as the IPv4-only listener.
+3. Set `KAKA_BUILD_ID` to the new digest, run `docker compose config --quiet`, then run `docker compose up -d --build`.
+4. Check that `/p2p/api/health` reports the new build and open a new view link from another network.
+
+For rollback, restore the previous context and its build ID, then build and start the services again with the same state, TLS files, and keys.
 
 ## Security model
 

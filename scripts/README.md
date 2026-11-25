@@ -2,6 +2,8 @@
 
 命令从仓库根目录运行。使用 `.nvmrc` 指定的 Node 和同一安装中的 npm。
 
+工具安装、首次启动和打包的完整步骤见[构建与验收指南](../docs/build-and-run.md)。
+
 | 命令                                                | 用途                                                         |
 | --------------------------------------------------- | ------------------------------------------------------------ |
 | `npm run check`                                     | 类型、双语消息、单元测试、构建、结构与导入检查               |
@@ -9,7 +11,10 @@
 | `npm run build`                                     | 生成 `dist`，不向 `apps/` 写入产物                           |
 | `npm start`                                         | 构建并启动开发版本                                           |
 | `npm run clean`                                     | 只删除受检查的 `dist` 输出                                   |
-| `npm run runtime:stage`                             | 将本机缓存中的 ADB/scrcpy 装配到 `dist/runtime`              |
+| `npm run runtime:download`                          | 下载并校验 ADB、scrcpy、Engram 的固定版本                    |
+| `npm run build:network` / `build:p2p`               | 构建当前平台的 Go 原生组件                                   |
+| `npm run build:android`                             | 构建并核验伴侣 APK 和测试 APK                                |
+| `npm run runtime:stage`                             | 校验并装配固定工具、原生宿主、伴侣和 OCR 到 `dist/runtime`   |
 | `npm run package:dir`                               | 生成可运行 Windows 程序                                      |
 | `npm run package:win`                               | 生成 Windows NSIS 安装包                                     |
 | `npm run preview`                                   | 打开当前版本的打包预览，复用既有预览数据                     |

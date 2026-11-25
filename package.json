@@ -110,6 +110,9 @@
     "@mobilenext/mobile-mcp": {
       "fast-xml-parser": "$fast-xml-parser"
     },
+    "onnxruntime-node": {
+      "adm-zip": "0.6.1"
+    },
     "@modelcontextprotocol/client@>=2.0.0 <2.3.0": "2.3.0",
     "fflate@>=0.8.0 <0.8.3": "0.8.3",
     "minimatch@>=7.0.0 <11.0.1": "11.0.1",

@@ -6,6 +6,8 @@ Thanks for helping. Open an issue before large changes so the approach can be ag
 
 Use Node **24.22.1** from `.nvmrc` and npm from the same installation. Windows builds natively; WSL is not required.
 
+See the [build and run guide](docs/build-and-run.en.md) for SDK setup, raw build outputs, and packaging commands.
+
 ```sh
 npm ci
 npm run check

@@ -193,6 +193,8 @@ Typical behavior:
 
 ### Run from source
 
+Follow the [source, packaging, and verification guide](docs/build-and-run.en.md) for the full tool setup, first phone connection, and expected build outputs.
+
 ```sh
 git clone https://github.com/leconio/OPENBAKA.git
 cd OPENBAKA
@@ -257,7 +259,7 @@ Neither the desktop nor the phone needs a public IP or manual port forwarding. T
 - A domain such as `mirror.example.com` with **DNS-only** A/AAAA records pointing to the server.
 - Inbound TCP 80, TCP 443, TCP 3478 and UDP 3478.
 - Docker Engine with Compose v2.
-- **Do not** put Cloudflare's proxy, a CDN, or an HTTP proxy that rewrites Host or the client IP in front of the signaling host. It breaks WSS/STUN and the first-video-IP binding.
+- Use DNS-only records for the signaling hostname. Caddy needs to see the client connection directly, and STUN needs reachable TCP and UDP on port 3478.
 
 ### Build the deployment context
 
@@ -274,22 +276,26 @@ The second command verifies the H5 source snapshot and per-file hashes, then pri
 { "sourceSnapshotId": "<build-id>", "target": "artifacts/p2p-broker/<build-id>" }
 ```
 
-Upload the contents of that directory to the server, for example `/opt/kakabaka-p2p`.
+Upload the contents of `target` to a staging directory on the server such as `~/openbaka-p2p-context/`. The [Compose deployment guide](ops/p2p-broker/README.md) covers first install and upgrades.
 
 ### Install
 
 ```sh
 sudo mkdir -p /opt/kakabaka-p2p
-sudo rsync -a artifacts/p2p-broker/<build-id>/ /opt/kakabaka-p2p/
+sudo rsync -a "$HOME/openbaka-p2p-context/" /opt/kakabaka-p2p/
 cd /opt/kakabaka-p2p
-sudo mkdir -p state tls edge-config keys
-sudo chown -R 1000:1000 state tls edge-config keys
+sudo install -d -m 0750 -o 1000 -g 1000 state tls edge-config keys
 
-# Two independent random secrets, at least 32 characters.
-openssl rand -hex 32 | sudo tee keys/signing >/dev/null
-openssl rand -hex 32 | sudo tee keys/host >/dev/null
-sudo chown 1000:1000 keys/signing keys/host
-sudo chmod 600 keys/signing keys/host
+# Initialize two independent keys and preserve existing files.
+sudo sh -eu -c '
+  umask 077
+  set -C
+  for key in signing host; do
+    if [ ! -e "keys/$key" ]; then openssl rand -hex 32 > "keys/$key"; fi
+  done
+  chown 1000:1000 keys/signing keys/host
+  chmod 0600 keys/signing keys/host
+'
 ```
 
 - `keys/signing`: signs tickets and viewer-IP digests.
@@ -305,7 +311,7 @@ KAKA_STUN_IPV6=2001:db8::10
 ```
 
 - `KAKA_PUBLIC_HOST` must match DNS and Caddy's certificate.
-- `KAKA_STUN_IPV4` and `KAKA_STUN_IPV6` are the public addresses coturn binds.
+- Set `KAKA_STUN_IPV4` and `KAKA_STUN_IPV6` to addresses assigned to the Linux host. Check them with `ip -brief address`. With a cloud public-IP mapping, DNS points to the public address and coturn binds the local address.
 - If the server has no public IPv6, edit `compose.yaml`, remove the `--listening-ip=${KAKA_STUN_IPV6...}` argument and the matching `.env` variable, and expose IPv4 STUN only.
 
 Open the firewall. With `ufw`:
@@ -351,7 +357,7 @@ A healthy response contains:
 }
 ```
 
-Also test WSS and STUN (TCP and UDP 3478) from outside the host. After you save the address, **Network traversal** shows the results.
+After saving the address, **Network traversal** reads the HTTPS health response. Check STUN over TCP and UDP 3478 from outside the host. Open a temporary link from another network to confirm the WSS connection and that the picture arrives.
 
 ### Configure the desktop
 
@@ -421,6 +427,8 @@ A WeCom self-built app needs a public callback. The local listener defaults to `
 | “Invalid configuration” when saving | Not HTTPS or missing `/p2p` | Use `https://.../p2p` without query strings or fragments |
 
 ## Package an installer
+
+See the [packaging guide](docs/build-and-run.en.md#build-desktop-packages) for output paths, package checks, and platform signing requirements.
 
 Install Node 24.22.1, Go 1.27.3, JDK 17 or later, and Android SDK 36. Prepare the pinned tools and native components on the target Windows or macOS computer:
 

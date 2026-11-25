@@ -195,6 +195,8 @@ flowchart LR
 
 ### 从源码运行
 
+首次使用可按[源码运行、打包和验收指南](docs/build-and-run.md)逐项安装工具并检查手机连接、模型和运行产物。
+
 ```sh
 git clone https://github.com/leconio/OPENBAKA.git
 cd OPENBAKA
@@ -259,7 +261,7 @@ npm run build:android
 - 一个域名，例如 `mirror.example.com`，添加 **DNS-only** 的 A/AAAA 记录，指向服务器。
 - 开放入站：TCP 80、TCP 443、TCP 3478、UDP 3478。
 - 安装 Docker Engine 和 Compose v2。
-- **不要**在信令域名前使用 Cloudflare 代理、CDN 或会改写 Host/客户端 IP 的 HTTP 代理；它们会破坏 WSS/STUN，也会让“首个视频 IP 绑定”失效。
+- 信令域名使用 DNS-only 记录。Caddy 需要直接接收客户端连接，STUN 需能从客户端直达 TCP/UDP 3478。
 
 ### 构建部署包
 
@@ -276,22 +278,26 @@ node scripts/p2p/assemble-broker.mjs
 { "sourceSnapshotId": "<build-id>", "target": "artifacts/p2p-broker/<build-id>" }
 ```
 
-把 `target` 目录里的内容上传到服务器，例如 `/opt/kakabaka-p2p`。
+把 `target` 目录里的内容上传到服务器的临时目录，例如 `~/openbaka-p2p-context/`。首次安装和升级的完整流程见 [Compose 运维手册](ops/p2p-broker/README.md)。
 
 ### 安装
 
 ```sh
 sudo mkdir -p /opt/kakabaka-p2p
-sudo rsync -a artifacts/p2p-broker/<build-id>/ /opt/kakabaka-p2p/
+sudo rsync -a "$HOME/openbaka-p2p-context/" /opt/kakabaka-p2p/
 cd /opt/kakabaka-p2p
-sudo mkdir -p state tls edge-config keys
-sudo chown -R 1000:1000 state tls edge-config keys
+sudo install -d -m 0750 -o 1000 -g 1000 state tls edge-config keys
 
-# 两个独立的随机密钥，至少 32 个字符
-openssl rand -hex 32 | sudo tee keys/signing >/dev/null
-openssl rand -hex 32 | sudo tee keys/host >/dev/null
-sudo chown 1000:1000 keys/signing keys/host
-sudo chmod 600 keys/signing keys/host
+# 首次安装时生成两份独立密钥，保留已有文件
+sudo sh -eu -c '
+  umask 077
+  set -C
+  for key in signing host; do
+    if [ ! -e "keys/$key" ]; then openssl rand -hex 32 > "keys/$key"; fi
+  done
+  chown 1000:1000 keys/signing keys/host
+  chmod 0600 keys/signing keys/host
+'
 ```
 
 - `keys/signing`：签发票据、生成 IP 校验摘要。
@@ -307,7 +313,7 @@ KAKA_STUN_IPV6=2001:db8::10
 ```
 
 - `KAKA_PUBLIC_HOST` 必须与 DNS 和 Caddy 证书一致。
-- `KAKA_STUN_IPV4` / `KAKA_STUN_IPV6` 是 coturn 监听的公网地址。
+- `KAKA_STUN_IPV4` / `KAKA_STUN_IPV6` 填 Linux 主机网卡上实际存在的监听地址，可用 `ip -brief address` 核对。使用云厂商公网映射时，DNS 指向公网地址，coturn 绑定本机地址。
 - 服务器没有公网 IPv6 时，编辑 `compose.yaml`，删除 `--listening-ip=${KAKA_STUN_IPV6...}` 这一项和对应的 `.env` 变量，只开放 IPv4 STUN。
 
 开防火墙（以 `ufw` 为例）：
@@ -353,7 +359,7 @@ curl -fsS https://mirror.example.com/p2p/api/health
 }
 ```
 
-再从服务器外部检查 WSS 和 STUN（TCP/UDP 3478）。桌面端保存地址后，「网络穿透」会显示检查结果。
+桌面端保存地址后，「网络穿透」会读取 HTTPS 健康响应。再从服务器外部检查 STUN 的 TCP/UDP 3478，并从另一网络打开临时链接，确认 WSS 握手和画面实际到达。
 
 ### 配置桌面端
 
@@ -423,6 +429,8 @@ npm run site:serve   # 本地预览 http://127.0.0.1:4180/
 | 保存地址报“配置无效” | 地址不是 HTTPS 或不以 `/p2p` 结尾 | 使用 `https://.../p2p`，不要带查询参数或片段 |
 
 ## 打包安装程序
+
+各平台的产物位置、打包核验和签名要求见[安装包构建指南](docs/build-and-run.md#生成桌面安装包)。
 
 需要 Node 24.22.1、Go 1.27.3、JDK 17+ 和 Android SDK 36。先在目标 Windows 或 macOS 上准备固定版本的工具和原生组件：
 
