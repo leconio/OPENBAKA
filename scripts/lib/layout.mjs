@@ -17,15 +17,16 @@ export const releaseDirectory = (version) =>
 export const evidenceDirectory = (version) =>
   path.resolve(process.env.KAKA_RELEASE_EVIDENCE || path.join(projectRoot, 'artifacts/qa', version));
 
-export async function walk(directory) {
+export async function walk(directory, { skipDependencies = false } = {}) {
   const result = [];
   for (const entry of await fs.readdir(directory, { withFileTypes: true }).catch((error) => {
     if (error.code === 'ENOENT') return [];
     throw error;
   })) {
+    if (skipDependencies && entry.name === 'node_modules') continue;
     const file = path.join(directory, entry.name);
     assert.ok(!entry.isSymbolicLink(), `Unexpected link in owned build/source directory: ${file}`);
-    if (entry.isDirectory()) result.push(...(await walk(file)));
+    if (entry.isDirectory()) result.push(...(await walk(file, { skipDependencies })));
     else if (entry.isFile()) result.push(file);
   }
   return result.sort();
@@ -71,7 +72,7 @@ export async function sourceManifest() {
     'scripts/package',
     'scripts/release',
   ]) {
-    sourceFiles.push(...(await walk(path.join(projectRoot, directory))));
+    sourceFiles.push(...(await walk(path.join(projectRoot, directory), { skipDependencies: true })));
   }
   sourceFiles.push(
     ...[
